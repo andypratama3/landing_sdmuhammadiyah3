@@ -158,14 +158,14 @@ export async function POST(req: NextRequest) {
           signal: AbortSignal.timeout(30000), // 30 second timeout
         }
       )
-    } catch (err: any) {
-      isNetworkError = true
-      console.error('❌ Network error calling backend:', err.message)
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Unknown network error'
+      console.error('❌ Network error calling backend:', errorMessage)
 
       return NextResponse.json(
         { 
           success: false, 
-          message: `Network error calling backend: ${err.message}`,
+          message: `Network error calling backend: ${errorMessage}`,
           error: 'BACKEND_UNAVAILABLE',
         },
         { status: 503 }
@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
 
     // Parse response
     const responseText = await backendResponse.text()
-    let backendData: any
+    let backendData: { success?: boolean; message?: string; data?: Record<string, unknown>; access_token?: string; refresh_token?: string; expires_in?: number } = {}
     try {
       backendData = JSON.parse(responseText)
     } catch {
@@ -240,7 +240,7 @@ export async function POST(req: NextRequest) {
 
     // Explicitly set cookie via Next.js response cookies — HttpOnly melindungi
     // token dari XSS. Domain diperluas ke subdomain API (bukan host-only).
-    if (accessToken) {
+    if (accessToken && typeof accessToken === 'string') {
       response.cookies.set('access_token', accessToken, {
         path: '/',
         httpOnly: true,
@@ -250,7 +250,7 @@ export async function POST(req: NextRequest) {
         ...(isLocalhost ? {} : { domain: cookieDomain }),
       })
     }
-    if (refreshToken) {
+    if (refreshToken && typeof refreshToken === 'string') {
       response.cookies.set('refresh_token', refreshToken, {
         path: '/',
         httpOnly: true,
@@ -263,8 +263,10 @@ export async function POST(req: NextRequest) {
 
     return response
 
-  } catch (err: any) {
-    console.error('❌ Token Generation Error:', err.message)
+  } catch (err: unknown) {
+    const errorMessage = err instanceof Error ? err.message : 'Unknown error'
+    const errorCode = err instanceof Error && 'code' in err ? (err as Error & { code: string }).code : 'UNKNOWN_ERROR'
+    console.error('❌ Token Generation Error:', errorMessage)
 
     // Mark backend as down
     TokenRetryCache.markBackendDown()
@@ -273,7 +275,7 @@ export async function POST(req: NextRequest) {
       { 
         success: false, 
         message: 'Internal server error',
-        error: err.code || 'UNKNOWN_ERROR',
+        error: errorCode,
         retryAfter: 5 * 60 * 1000,
       },
       { status: 503 }
@@ -310,12 +312,13 @@ export async function GET(req: NextRequest) {
       { status: 401 }
     )
 
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const errorMessage = err instanceof Error ? err.message : 'Unknown error'
     return NextResponse.json(
       { 
         success: false, 
         message: 'Session check failed',
-        error: err.message,
+        error: errorMessage,
       },
       { status: 500 }
     )

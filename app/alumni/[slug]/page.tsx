@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: AlumniDetailPageProps): Promi
         'prestasi alumni'
       ].filter(Boolean),
     })
-  } catch (error) {
+  } catch {
     return pageMetadata({
       title: 'Alumni Tidak Ditemukan - SD Muhammadiyah 3 Samarinda',
       description: 'Data alumni yang Anda cari tidak ditemukan.',
@@ -54,16 +54,26 @@ export async function generateMetadata({ params }: AlumniDetailPageProps): Promi
   }
 }
 
+interface AlumniResponse {
+  success?: boolean
+  data?: Alumni
+}
+
 async function getAlumniBySlug(slug: string): Promise<Alumni | null> {
   try {
-    const response = await serverGetPublic<any>(`/alumni/${slug}`)
-    // Handle different response formats
-    if (response?.success && response.data) {
-      return response.data as Alumni
-    }
-    // Handle direct object response
-    if (response && typeof response === 'object' && 'name' in response) {
-      return response as unknown as Alumni
+    const response = await serverGetPublic<Alumni>(`/alumni/${slug}`)
+    
+    // Handle API response format
+    if (response && typeof response === 'object') {
+      // Check if it's wrapped response with data property
+      if ('success' in response && 'data' in response) {
+        const wrapped = response as unknown as { data: Alumni }
+        return wrapped.data
+      }
+      // Check if it's direct Alumni object (has all required properties)
+      if ('name' in response && 'slug' in response && 'graduation_year' in response && 'class_name' in response) {
+        return response as Alumni
+      }
     }
     return null
   } catch (error) {

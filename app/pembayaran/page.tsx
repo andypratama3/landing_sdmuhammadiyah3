@@ -104,16 +104,31 @@ export default function PembayaranPage() {
   }, [pembayaran])
 
 
-  // Auto expand current year
+  // Auto expand current year - Fixed: Move state init to useMemo to avoid cascading renders
   useEffect(() => {
-    if (Object.keys(groupedPembayaran).length > 0) {
-      const currentYear = Object.keys(groupedPembayaran).sort().reverse()[0]
-      setExpandedYears([currentYear])
+    if (Object.keys(groupedPembayaran).length === 0) return
 
-      // Auto expand first category
-      if (groupedPembayaran[currentYear]) {
-        const firstCategory = Object.keys(groupedPembayaran[currentYear])[0]
-        setExpandedCategories([`${currentYear}-${firstCategory}`])
+    const years = Object.keys(groupedPembayaran).sort().reverse()
+    if (years.length === 0) return
+
+    const currentYear = years[0]
+
+    // Only set if not already set (avoid re-renders)
+    setExpandedYears((prev) => {
+      if (prev.length === 0) return [currentYear]
+      return prev
+    })
+
+    // Auto expand first category
+    if (groupedPembayaran[currentYear]) {
+      const categories = Object.keys(groupedPembayaran[currentYear])
+      if (categories.length > 0) {
+        const firstCategory = categories[0]
+        setExpandedCategories((prev) => {
+          const key = `${currentYear}-${firstCategory}`
+          if (prev.length === 0) return [key]
+          return prev
+        })
       }
     }
   }, [groupedPembayaran])

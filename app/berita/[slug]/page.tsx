@@ -3,7 +3,7 @@ export const revalidate = 60
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Calendar, Clock, User } from "lucide-react";
@@ -85,7 +85,9 @@ export default async function BeritaDetailPage({ params }: Props) {
   let berita: Berita | null = null;
   try {
     berita = await getCachedData(`berita:detail:${slug}`, fetchBeritaDetail, { ttlSeconds: 60 });
-  } catch (err) {}
+  } catch {
+    // Error fetching berita
+  }
 
   if (!berita || !berita.judul) {
     notFound(); // Natively triggers Next.js fallback boundary gracefully instead of 500 error
@@ -110,7 +112,9 @@ export default async function BeritaDetailPage({ params }: Props) {
     if (berita.category) {
       relatedBerita = await getCachedData(`berita:related:${berita.category}`, fetchRelatedBerita, { ttlSeconds: 60 });
     }
-  } catch (err) {}
+  } catch {
+    // Error fetching related berita
+  }
 
   const formatDate = (dateString: string) => {
     try {

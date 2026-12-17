@@ -105,7 +105,7 @@ export default function JadwalPage() {
     .flat()
     .reduce<Record<string, string>>((acc, item) => {
       if (!acc[item.color]) {
-        acc[item.color] = item.subject
+        acc[item.color] = String(item.subject)
       }
       return acc
     }, {})
@@ -114,8 +114,17 @@ export default function JadwalPage() {
   const hasSchedule = Object.keys(schedule).length > 0
 
 
-  function transformScheduleData(data: JadwalItem[]): Record<string, any[]> {
-    const result: Record<string, any[]> = {}
+interface ScheduleSlot {
+  time_start: string
+  time_end: string
+  time: string
+  subject: string | number  // Can be ID or name
+  teacher: string | number  // Can be ID or name
+  color: string
+}
+
+  function transformScheduleData(data: JadwalItem[]): Record<string, ScheduleSlot[]> {
+    const result: Record<string, ScheduleSlot[]> = {}
 
     data.forEach((jadwal) => {
       jadwal.jadwal_details.forEach((detail) => {
@@ -142,7 +151,7 @@ export default function JadwalPage() {
     })
 
     // SORT HARI SENIN → MINGGU
-    const orderedResult: Record<string, any[]> = {}
+    const orderedResult: Record<string, ScheduleSlot[]> = {}
     DAY_ORDER.forEach((day) => {
       if (result[day]) orderedResult[day] = result[day]
     })

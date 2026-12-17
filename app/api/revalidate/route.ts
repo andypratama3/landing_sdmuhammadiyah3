@@ -35,7 +35,13 @@ const LANDING_PATHS = [
   '/spmb',
 ]
 
-function readSecret(req: NextRequest, body: any): string | null {
+interface RevalidateBody {
+  secret?: string
+  tags?: unknown[]
+  paths?: unknown[]
+}
+
+function readSecret(req: NextRequest, body: RevalidateBody | null): string | null {
   const bearer = req.headers.get('authorization')
   if (bearer && bearer.startsWith('Bearer ')) return bearer.slice(7).trim()
   if (body && typeof body.secret === 'string') return body.secret.trim()
@@ -53,9 +59,9 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  let body: any = null
+  let body: RevalidateBody | null = null
   try {
-    body = await req.json()
+    body = await req.json() as RevalidateBody
   } catch {
     body = null
   }
@@ -86,9 +92,10 @@ export async function POST(req: NextRequest) {
     for (const p of paths) revalidatePath(p)
 
     return NextResponse.json({ success: true, revalidated: true, tags, paths })
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const errorMessage = err instanceof Error ? err.message : String(err)
     return NextResponse.json(
-      { success: false, message: 'Revalidation failed', error: String(err?.message ?? err) },
+      { success: false, message: 'Revalidation failed', error: errorMessage },
       { status: 500 }
     )
   }

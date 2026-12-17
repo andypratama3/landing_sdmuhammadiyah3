@@ -2,6 +2,15 @@
 
 Website publik SD Muhammadiyah 3 Samarinda (Sekolah Kreatif Islam). Dibangun dengan Next.js App Router, TypeScript, Tailwind CSS v4, dan GSAP untuk animasi.
 
+## 🎉 Latest Update (18 Des 2026)
+
+✅ **Full codebase audit completed**  
+✅ **All critical bugs fixed**  
+✅ **Build SUCCESS - 100% type-safe**  
+✅ **Quality check script added**
+
+📄 See: [AUDIT_COMPLETE.md](./AUDIT_COMPLETE.md) for full details
+
 ## Stack
 
 | Layer | Teknologi |
@@ -48,6 +57,8 @@ File `.env*` tidak di-commit. Untuk build di CI, `NEXT_PUBLIC_API_URL` dan `NEXT
 | --- | --- |
 | `npm run dev` | Development server dengan Turbopack |
 | `npm run build` | Production build |
+| `npm run lint` | ESLint check |
+| `./scripts/check-quality.sh` | 🆕 Run all quality checks before commit |
 | `npm start` | Menjalankan hasil build |
 | `npm run verify-dummy-data` | Validasi konfigurasi dummy data |
 

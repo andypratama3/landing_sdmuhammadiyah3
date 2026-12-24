@@ -4,15 +4,15 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import Breadcrumb from "@/components/breadcrumb"
+
 import { Target, Eye, Heart, Users, Building2, Award, BookOpen, Shield, CheckCircle } from "lucide-react"
 import { Fotosekolah } from '@/types/fotosekolah.types';
 import { serverGetPublic } from "@/lib/server-api"
 import { Suspense } from "react"
 import { FotoSekolahCard } from '@/components/tentang/fotoSekolahCard'
 import PageAnimations from "@/components/PageAnimations"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { RefreshCw } from "lucide-react"
+
+
 
 interface TentangPageProps {
   searchParams?: Promise<{ [key: string]: string | undefined }>

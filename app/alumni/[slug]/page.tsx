@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
+import AlumniPhoto from '@/components/alumni/AlumniPhoto'
 import { serverGetPublic } from '@/lib/server-api'
 import type { Alumni } from '@/types/alumni.types'
 import { resolveImageUrl } from '@/lib/image-url'
@@ -56,11 +56,6 @@ export async function generateMetadata({ params }: AlumniDetailPageProps): Promi
       path: `/alumni/${slug}`,
     })
   }
-}
-
-interface AlumniResponse {
-  success?: boolean
-  data?: Alumni
 }
 
 async function getAlumniBySlug(slug: string): Promise<Alumni | null> {
@@ -119,17 +114,10 @@ export default async function AlumniDetailPage({ params }: AlumniDetailPageProps
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white/20">
                   {alumni.photo && alumni.photo.trim() !== '' ? (
-                    <Image
+                    <AlumniPhoto
                       src={resolveImageUrl(alumni.photo, 'img/alumni')}
                       alt={alumni.name}
-                      fill
-                      sizes="(max-width: 768px) 128px, 160px"
-                      className="object-cover object-center"
-                      priority
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement
-                        target.style.display = 'none'
-                      }}
+                      initial={alumni.name?.charAt(0) ?? ''}
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">

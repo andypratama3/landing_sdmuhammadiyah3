@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
         path: '/',
         httpOnly: true,
         maxAge: expiresIn,
-        sameSite: isLocalhost ? 'lax' : 'none',
+        sameSite: 'lax', // same-site (keduanya *.sdmuhammadiyah3smd.com): tidak perlu 'none'
         secure: !isLocalhost,
         ...(isLocalhost ? {} : { domain: cookieDomain }),
       })
@@ -242,7 +242,7 @@ export async function POST(req: NextRequest) {
         path: '/',
         httpOnly: true,
         maxAge: expiresIn * 12,
-        sameSite: isLocalhost ? 'lax' : 'none',
+        sameSite: 'lax', // same-site (keduanya *.sdmuhammadiyah3smd.com): tidak perlu 'none'
         secure: !isLocalhost,
         ...(isLocalhost ? {} : { domain: cookieDomain }),
       })
@@ -277,39 +277,59 @@ export async function POST(req: NextRequest) {
  * Check if user has valid token/session
  */
 export async function GET(req: NextRequest) {
-  try {
-    const cookies = req.cookies.getAll()
-    const hasAccessToken = cookies.some(c => c.name === 'access_token')
+  const token = req.cookies.get('access_token')?.value
+  const noStore = { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0' }
 
-    if (hasAccessToken) {
+  if (!token) {
+    return NextResponse.json(
+      { success: false, message: 'No valid session', authenticated: false },
+      { status: 401, headers: noStore }
+    )
+  }
+
+  // Cookie saja tidak cukup: verifikasi isinya ke backend.
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL
+  if (!apiUrl) {
+    return NextResponse.json(
+      { success: false, message: 'Session check unavailable', authenticated: false },
+      { status: 503, headers: noStore }
+    )
+  }
+
+  try {
+    const backendRes = await fetch(`${apiUrl}/auth/validate`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    })
+
+    if (backendRes.ok) {
       return NextResponse.json(
-        { 
-          success: true, 
-          message: 'Valid session found',
-          authenticated: true,
-        },
-        { status: 200 }
+        { success: true, message: 'Valid session found', authenticated: true },
+        { status: 200, headers: noStore }
       )
     }
 
-    return NextResponse.json(
-      { 
-        success: false, 
-        message: 'No valid session',
-        authenticated: false,
-      },
-      { status: 401 }
-    )
+    if (backendRes.status === 401) {
+      // Token ditolak backend: hapus cookie agar tidak dipakai lagi.
+      const response = NextResponse.json(
+        { success: false, message: 'Session expired', authenticated: false },
+        { status: 401, headers: noStore }
+      )
+      response.cookies.delete('access_token')
+      response.cookies.delete('refresh_token')
+      return response
+    }
 
-  } catch (err: unknown) {
-    const errorMessage = err instanceof Error ? err.message : 'Unknown error'
     return NextResponse.json(
-      { 
-        success: false, 
-        message: 'Session check failed',
-        error: errorMessage,
-      },
-      { status: 500 }
+      { success: false, message: 'Session check failed', authenticated: false },
+      { status: 503, headers: noStore }
+    )
+  } catch {
+    return NextResponse.json(
+      { success: false, message: 'Session check failed', authenticated: false },
+      { status: 503, headers: noStore }
     )
   }
 }

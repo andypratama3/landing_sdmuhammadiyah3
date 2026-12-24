@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ChevronUp, Users } from "lucide-react"
+import { ChevronDown, ChevronUp } from "lucide-react"
 import { StrukturNode } from "@/types/tenagaPendidikan.types"
 import { StaffCard } from "./StaffCard"
 import { Badge } from "@/components/ui/badge"

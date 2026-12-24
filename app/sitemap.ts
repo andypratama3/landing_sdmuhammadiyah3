@@ -223,14 +223,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      // /pembayaran & /kalender-akademik sebelumnya tidak ada di sitemap
-      // padahal sudah terindeks organik (1.515 dan 1.066 tayangan).
-      url: `${BASE_URL}/pembayaran`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${BASE_URL}/kalender-akademik`,
       lastModified: now,
       changeFrequency: 'weekly',

@@ -13,24 +13,8 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { useMutation } from "@/hooks/useApi"
-import {
-  Calendar,
-  Trophy,
-  User,
-  Share2,
-  Facebook,
-  Twitter,
-  Linkedin,
-  AlertCircle,
-  RefreshCw,
-  ArrowLeft,
-  MapPin,
-  Award,
-  Target,
-  Eye,
-  CloudCog,
-} from "lucide-react"
+
+import { Calendar, Trophy, User, Share2, Facebook, Twitter, Linkedin, AlertCircle, RefreshCw, Award, Eye } from "lucide-react"
 
 import { PrestasiSiswa } from '@/types'
 import { useApi } from "@/hooks/useApi"

@@ -11,7 +11,6 @@ import {
   Briefcase,
   Calendar,
   MapPin,
-  ExternalLink,
   Instagram,
   Linkedin,
   Facebook,

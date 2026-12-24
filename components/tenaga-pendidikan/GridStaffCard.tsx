@@ -4,7 +4,7 @@ import Image from "next/image"
 import { Staff } from "@/types/tenagaPendidikan.types"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
-import { Briefcase, ChevronRight } from "lucide-react"
+import { Briefcase } from "lucide-react"
 
 interface GridStaffCardProps {
   person: Staff

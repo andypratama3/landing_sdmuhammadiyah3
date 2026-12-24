@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useIsClient } from "@/lib/use-is-client"
 import { motion, AnimatePresence } from "framer-motion"
-import { Book, PenTool, Star, School, Sparkles, GraduationCap, Globe } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 /**
  * Angka acak deterministik dari index. Math.random() dipanggil saat render

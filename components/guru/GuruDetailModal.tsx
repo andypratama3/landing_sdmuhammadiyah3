@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Star, BookOpen, Award, Mail, Phone, GraduationCap, ChevronRight } from "lucide-react";
+import { X, Star, BookOpen, Award, Mail, Phone, ChevronRight } from "lucide-react"
 import Image from "next/image";
 import { resolveImageUrl } from "@/lib/image-url";
 import { Skeleton } from "@/components/ui/skeleton";

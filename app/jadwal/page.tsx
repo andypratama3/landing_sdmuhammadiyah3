@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { useApi } from "@/hooks/useApi"
 import PageAnimations from "@/components/PageAnimations"
 import { JadwalItem } from "@/types"
+import { escapeHtml, safeHexColor } from '@/lib/html-escape'
 
 interface Kelas {
   id: string
@@ -41,7 +42,7 @@ const DAY_ORDER = [
 
 
 function getTailwindToHex(color: string): string {
-  return colorMap[color] || '#f3f4f6'
+  return safeHexColor(colorMap[color] ?? '')
 }
 
 export default function JadwalPage() {
@@ -71,7 +72,7 @@ export default function JadwalPage() {
     ? `/jadwal/category-kelas?kelas_id=${selectedGradeId}`
     : null
 
-  const { data: categoriesData, loading: categoriesLoading } = useApi<string[]>(
+  const { data: categoriesData } = useApi<string[]>(
     categoryEndpoint || '',
     {
       cache: true,
@@ -169,14 +170,14 @@ interface ScheduleSlot {
         <thead>
           <tr>
             <th style="border: 1px solid #333; padding: 12px; background-color: #33b962; color: white; text-align: left; font-weight: bold;">Waktu</th>
-            ${days.map(day => `<th style="border: 1px solid #333; padding: 12px; background-color: #33b962; color: white; text-align: center; font-weight: bold;">${day}</th>`).join('')}
+            ${days.map(day => `<th style="border: 1px solid #333; padding: 12px; background-color: #33b962; color: white; text-align: center; font-weight: bold;">${escapeHtml(day)}</th>`).join('')}
           </tr>
         </thead>
         <tbody>
     `
 
     for (let i = 0; i < maxSlots; i++) {
-      const timeSlot = schedule[days[0]]?.[i]?.time || '-'
+      const timeSlot = escapeHtml(schedule[days[0]]?.[i]?.time || '-')
       tableHTML += `
         <tr>
           <td style="border: 1px solid #ddd; padding: 12px; font-weight: bold; width: 100px;">
@@ -191,8 +192,8 @@ interface ScheduleSlot {
           const bgColor = getTailwindToHex(lesson.color)
           tableHTML += `
             <td style="border: 1px solid #ddd; padding: 12px; background-color: ${bgColor}; text-align: center;">
-              <div style="font-weight: bold; margin-bottom: 4px;">${lesson.subject}</div>
-              ${lesson.teacher !== '-' ? `<div style="font-size: 12px; color: #666;">${lesson.teacher}</div>` : ''}
+              <div style="font-weight: bold; margin-bottom: 4px;">${escapeHtml(lesson.subject)}</div>
+              ${lesson.teacher !== '-' ? `<div style="font-size: 12px; color: #666;">${escapeHtml(lesson.teacher)}</div>` : ''}
             </td>
           `
         } else {
@@ -217,12 +218,12 @@ interface ScheduleSlot {
       if (printWindow) {
         const printHTML = generatePrintHTML()
 
-        printWindow.document.write(`
+        const printDocument = `
           <!DOCTYPE html>
           <html>
             <head>
               <meta charset="UTF-8">
-              <title>Jadwal ${selectedGrade?.name} ${selectedClass}</title>
+              <title>Jadwal ${escapeHtml(selectedGrade?.name)} ${escapeHtml(selectedClass)}</title>
               <style>
                 * {
                   margin: 0;
@@ -283,13 +284,18 @@ interface ScheduleSlot {
             <body>
               <div class="header">
                 <h1>Jadwal Pelajaran</h1>
-                <div class="info"><strong>${selectedGrade?.name} ${selectedClass}</strong></div>
-                <div class="info">Tahun Ajaran: ${selectedYear}</div>
+                <div class="info"><strong>${escapeHtml(selectedGrade?.name)} ${escapeHtml(selectedClass)}</strong></div>
+                <div class="info">Tahun Ajaran: ${escapeHtml(selectedYear)}</div>
               </div>
               ${printHTML}
             </body>
           </html>
-        `)
+        `
+        const parsed = new DOMParser().parseFromString(printDocument, 'text/html')
+        printWindow.document.replaceChild(
+          printWindow.document.importNode(parsed.documentElement, true),
+          printWindow.document.documentElement,
+        )
         printWindow.document.close()
 
         setTimeout(() => {
@@ -322,7 +328,7 @@ interface ScheduleSlot {
         .from(element)
         .save()
         .then(() => setIsPrinting(false))
-    } catch (err) {
+    } catch {
       setIsPrinting(false)
     }
   }

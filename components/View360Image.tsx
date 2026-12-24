@@ -13,10 +13,6 @@ const PanoViewerComponent: React.FC<{ imageSrc: string }> = ({ imageSrc }) => {
         useZoom={true}
         // Use EQUIRECTANGULAR for standard single panoramic images
         projectionType={PROJECTION_TYPE.EQUIRECTANGULAR} 
-        onViewChange={(e) => {
-          // Optional: handle view change events
-          console.log("View changed:", e.yaw, e.pitch);
-        }}
         style={{ width: "100%", height: "100%" }}
       />
     </div>

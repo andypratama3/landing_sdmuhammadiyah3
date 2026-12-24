@@ -1,6 +1,30 @@
 const STORAGE_BASE =
   process.env.NEXT_PUBLIC_STORAGE_URL || 'https://app.sdmuhammadiyah3smd.com/storage'
 
+// Host gambar absolut yang diizinkan. URL absolut ke host lain tidak dirender
+// (diganti placeholder) supaya data CMS tidak bisa memuat gambar dari sembarang host.
+const ALLOWED_IMAGE_HOSTS = new Set([
+  'app.sdmuhammadiyah3smd.com',
+  'sdmuhammadiyah3smd.com',
+  'images.unsplash.com', // dummy data
+  'placehold.co',
+  'i.ytimg.com', // thumbnail video YouTube
+  'img.youtube.com',
+])
+
+function isAllowedImageUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    const storageHost = new URL(STORAGE_BASE).hostname
+    if (parsed.hostname === storageHost) {
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+    }
+    return parsed.protocol === 'https:' && ALLOWED_IMAGE_HOSTS.has(parsed.hostname)
+  } catch {
+    return false
+  }
+}
+
 function normalizeUrl(url: string): string {
   // Collapse duplicated slashes without breaking the URL scheme (https:// )
   return url.replace(/([^:])\/{2,}/g, '$1/')
@@ -30,7 +54,9 @@ export function resolveImageUrl(
   const base = STORAGE_BASE.replace(/\/+$/, '')
   const folder = String(path || '').trim().replace(/^\/+|\/+$/g, '')
 
-  if (/^https?:\/\//i.test(clean)) return normalizeUrl(clean)
+  if (/^https?:\/\//i.test(clean)) {
+    return isAllowedImageUrl(clean) ? normalizeUrl(clean) : '/placeholder.svg'
+  }
 
   if (clean.startsWith('/')) {
     return normalizeUrl(`${base}${clean}`)

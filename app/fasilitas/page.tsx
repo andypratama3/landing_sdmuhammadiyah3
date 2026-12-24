@@ -3,17 +3,17 @@ export const revalidate = 3600
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import Breadcrumb from "@/components/breadcrumb"
-import { Building, Users, CheckCircle, Ruler, ChevronRight, RefreshCw } from "lucide-react"
+
+import { Building, Users, CheckCircle, Ruler } from "lucide-react"
 import { serverGetPublic } from "@/lib/server-api"
 import { getCachedData } from "@/lib/redis-cache"
-import { Suspense } from "react"
-import { Fasilitas, KelengkapanFasilitas } from "@/types"
+
+import { Fasilitas } from "@/types"
 import Image from "next/image"
 import Link from "next/link"
 import PageAnimations from "@/components/PageAnimations"
 import { resolveImageUrl } from "@/lib/image-url"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+
 
 interface FasilitasPageProps {
   searchParams?: Promise<{ [key: string]: string | undefined }>

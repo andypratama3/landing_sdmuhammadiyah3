@@ -92,54 +92,44 @@ export default function GaleriDetailPage() {
     }
   }
 
-  // Helper to convert video URLs to embeddable format
+  // Hanya URL video dari host yang dikenal (HTTPS) yang boleh masuk ke iframe.
+  // URL lain menghasilkan embedUrl kosong sehingga iframe tidak dirender.
   const getEmbedUrl = (url: string): { embedUrl: string; type: string } => {
-    if (!url) return { embedUrl: '', type: '' }
+    const none = { embedUrl: '', type: 'unknown' }
+    if (!url) return none
 
-    // YouTube - support berbagai format
-    // Format 1: https://www.youtube.com/embed/QV39EM-jFX0?si=tow2G9oUeqoee9sr
-    // Format 2: https://www.youtube.com/watch?v=QV39EM-jFX0
-    // Format 3: https://youtu.be/QV39EM-jFX0
-    const youtubeMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]+)/)
+    let parsed: URL
+    try {
+      parsed = new URL(url)
+    } catch {
+      return none
+    }
+    if (parsed.protocol !== 'https:') return none
+    const host = parsed.hostname.replace(/^www\./, '')
 
-
-    if (youtubeMatch) {
-      const videoId = youtubeMatch[1]
+    if (host === 'youtu.be' || host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      const id =
+        host === 'youtu.be'
+          ? parsed.pathname.slice(1)
+          : parsed.searchParams.get('v') ?? parsed.pathname.match(/^\/embed\/([^/]+)/)?.[1] ?? ''
+      if (!/^[a-zA-Z0-9_-]{6,20}$/.test(id)) return none
       return {
-        embedUrl: `https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0&showinfo=0&fs=1&widgetid=1`,
-        type: 'youtube'
+        embedUrl: `https://www.youtube.com/embed/${id}?modestbranding=1&rel=0&showinfo=0&fs=1&widgetid=1`,
+        type: 'youtube',
       }
     }
 
-    // TikTok
-    if (url.includes('tiktok.com')) {
-      return {
-        embedUrl: url,
-        type: 'tiktok'
-      }
+    if (host === 'tiktok.com') {
+      return { embedUrl: parsed.href, type: 'tiktok' }
     }
 
-    // Vimeo
-    const vimeoMatch = url.match(/vimeo\.com\/(\d+)/)
-    if (vimeoMatch) {
-      return {
-        embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
-        type: 'vimeo'
-      }
+    if (host === 'vimeo.com') {
+      const id = parsed.pathname.match(/^\/(\d+)/)?.[1]
+      if (!id) return none
+      return { embedUrl: `https://player.vimeo.com/video/${id}`, type: 'vimeo' }
     }
 
-    // Already an embed URL or other iframe-compatible source
-    if (url.includes('embed') || url.includes('player')) {
-      return {
-        embedUrl: url,
-        type: 'other'
-      }
-    }
-
-    return {
-      embedUrl: url,
-      type: 'unknown'
-    }
+    return none
   }
 
   const videoEmbed = useMemo(() => {

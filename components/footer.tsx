@@ -11,7 +11,6 @@ export default function Footer() {
     { href: "/", label: "Beranda" },
     { href: "/profil", label: "Profil SD Muhammadiyah 3" },
     { href: "/tentang", label: "Tentang Kami" },
-    { href: "/pembayaran", label: "Sistem Pembayaran SPP" },
     { href: "/kontak", label: "Kontak & Lokasi" }
   ];
 

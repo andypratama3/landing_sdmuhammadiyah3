@@ -22,7 +22,6 @@ export const navLinks = [
   { href: "/galeri", label: "Galeri Aktivitas" },
   { href: "/berita", label: "Berita" },
   { href: "/alumni", label: "Alumni" },
-  { href: "/rapot", label: "Rapot" },
   { href: "/kontak", label: "Kontak" },
 ];
 

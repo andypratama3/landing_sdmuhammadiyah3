@@ -105,13 +105,6 @@ const nextConfig = {
         destination: '/jadwal',
         permanent: true,
       },
-      // Rapot dibuka dari portal yang sama dengan tagihan (satu route agar pencarian
-      // NISN + nomor HP tidak hilang saat pindah tab). Sementara, bukan permanen.
-      {
-        source: '/rapot',
-        destination: '/pembayaran?tab=rapot',
-        permanent: false,
-      },
       {
         source: '/sitemap-index.xml',
         destination: '/sitemap.xml',

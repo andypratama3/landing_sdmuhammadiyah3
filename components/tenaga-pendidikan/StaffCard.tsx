@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Staff } from "@/types/tenagaPendidikan.types"
 import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+
 import { Briefcase } from "lucide-react"
 
 interface StaffCardProps {

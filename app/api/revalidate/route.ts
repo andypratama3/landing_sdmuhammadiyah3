@@ -57,9 +57,12 @@ function secretsMatch(provided: string, expected: string): boolean {
   return crypto.timingSafeEqual(a, b)
 }
 
+// Batas ukuran agar satu request tidak memicu ribuan revalidasi (DoS ringan).
+const MAX_REVALIDATE_ITEMS = 50
+
 function toStringArray(value: unknown): string[] {
   return Array.isArray(value)
-    ? value.filter((v): v is string => typeof v === 'string' && v.length > 0)
+    ? value.filter((v): v is string => typeof v === 'string' && v.length > 0).slice(0, MAX_REVALIDATE_ITEMS)
     : []
 }
 

@@ -6,18 +6,14 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Calendar, Clock, User, Search, ArrowRight, TrendingUp, AlertCircle, RefreshCw, Loader2, Eye, X } from "lucide-react"
+import { Calendar, User, Search, ArrowRight, TrendingUp, AlertCircle, RefreshCw, Loader2, Eye, X } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { useApi } from "@/hooks/useApi"
 import PageAnimations from "@/components/PageAnimations"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import {
-  Berita,
-  CategoryCountResponse,
-  PopularBeritaResponse,
-} from "@/types";
+import { Berita } from "@/types"
 
 import { useDebounce } from "@/hooks/useDebounce"
 import { resolveImageUrl } from "@/lib/image-url"

@@ -12,22 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import {
-  Calendar,
-  Award,
-  Share2,
-  Facebook,
-  Twitter,
-  Linkedin,
-  AlertCircle,
-  RefreshCw,
-  ArrowLeft,
-  Star,
-  Shield,
-  CheckCircle,
-  Eye,
-  type LucideIcon,
-} from "lucide-react"
+import { Calendar, Award, Share2, Facebook, Twitter, Linkedin, AlertCircle, RefreshCw, Star, Shield, CheckCircle, Eye, type LucideIcon } from "lucide-react"
 
 import { PrestasiSekolah } from '@/types'
 import { useApi } from "@/hooks/useApi"

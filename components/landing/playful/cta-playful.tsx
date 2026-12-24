@@ -35,8 +35,8 @@ const JELAJAHI = [
 
 const UNTUK_ORANG_TUA = [
   { label: "Jadwal Pelajaran", href: "/jadwal" },
-  { label: "Pembayaran", href: "/pembayaran" },
   { label: "Kalender Akademik", href: "/kalender-akademik" },
+  { label: "Pembayaran", href: "/pembayaran" },
   { label: "Rapot", href: "/rapot" },
   { label: "Sarana & Prasarana", href: "/fasilitas" },
   { label: "Ekstrakurikuler", href: "/ekstrakurikuler" },

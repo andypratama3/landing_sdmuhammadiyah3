@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
-import { Play } from "lucide-react"
+
 import { useState } from "react"
 import { PlayfulVideo } from "./playful-video"
 

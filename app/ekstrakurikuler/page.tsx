@@ -1,16 +1,13 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import {
-  Trophy, BookOpen, Users, Calendar, Clock, UserCircle, Target,
-  X, AlertCircle, RefreshCw
-} from "lucide-react"
+import { Trophy, BookOpen, Users, Clock, UserCircle, Target, AlertCircle, RefreshCw } from "lucide-react"
 import Image from "next/image"
 import { useState, useMemo, useEffect, useRef } from "react"
 import { useApi } from "@/hooks/useApi"

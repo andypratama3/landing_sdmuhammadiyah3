@@ -1,26 +1,10 @@
 "use client"
+import { useState, type FormEvent } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SCHOOL } from "@/lib/school-info"
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  MessageCircle,
-  Facebook,
-  Instagram,
-  Youtube,
-  Send,
-  User,
-  MessageSquare,
-  BookOpen,
-} from "lucide-react"
+import { MapPin, Phone, Mail, Clock, MessageCircle, Facebook, Instagram, Youtube, BookOpen } from "lucide-react"
 import { TikTok } from "@/components/icons/tiktok-icon"
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon"
 import PageAnimations from "@/components/PageAnimations"
@@ -119,7 +103,39 @@ const socialMedia = [
   },
 ]
 
+const SUBJECT_LABELS: Record<string, string> = {
+  umum: 'Pertanyaan Umum',
+  pendaftaran: 'Pendaftaran',
+  pembayaran: 'Pembayaran',
+  pengaduan: 'Pengaduan',
+  lainnya: 'Lainnya',
+}
+
 export default function KontakClient() {
+  const [subject, setSubject] = useState('')
+
+  // Tidak ada endpoint kontak di backend: isi form diteruskan ke WhatsApp sekolah
+  // dalam bentuk pesan terisi. Tanpa handler, submit native mengirim data ke URL.
+  const handleContactSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    const field = (id: string) =>
+      (form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`)?.value ?? '').trim()
+    const text = [
+      `Halo, saya ${field('name')}.`,
+      `Email: ${field('email')}`,
+      `No. HP: ${field('phone')}`,
+      `Subjek: ${SUBJECT_LABELS[subject] ?? 'Pertanyaan Umum'}`,
+      '',
+      field('message'),
+    ].join('\n')
+    window.open(
+      `https://wa.me/${SCHOOL.whatsapp}?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
+  }
+
   return (
     <div className="min-h-screen pt-16 bg-(--color-paper-50) dark:bg-gray-950 transition-colors duration-500 overflow-hidden relative">
       <PageAnimations />
@@ -288,7 +304,7 @@ export default function KontakClient() {
 
             <Card>
               <CardContent className="pt-6">
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={handleContactSubmit}>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="name">
@@ -325,7 +341,7 @@ export default function KontakClient() {
                     <Label htmlFor="subject">
                       Subjek <span className="text-red-500">*</span>
                     </Label>
-                    <Select required>
+                    <Select required value={subject} onValueChange={setSubject}>
                       <SelectTrigger id="subject">
                         <SelectValue placeholder="Pilih subjek pesan" />
                       </SelectTrigger>

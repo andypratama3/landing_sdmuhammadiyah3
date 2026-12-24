@@ -1,10 +1,10 @@
 import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import Breadcrumb from "@/components/breadcrumb"
-import { Building, Users, CheckCircle, Ruler } from "lucide-react"
+
+
+
+
 import Image from "next/image"
-import Link from "next/link"
+
 import { Skeleton } from "@/components/ui/skeleton"
 
 export default function FasilitasLoading() {

@@ -12,6 +12,7 @@ import { articleSchema } from '@/lib/structured-data'
 import { BASE_URL, SCHOOL } from '@/lib/school-info'
 import { getSeoArticle } from '@/lib/seo-articles'
 import type { SeoArticle } from '@/lib/seo-articles/types'
+import { escapeHtml } from '@/lib/html-escape'
 
 function faqSchema(faqs: { question: string; answer: string }[]) {
   return {
@@ -34,7 +35,9 @@ function formatDate(iso: string) {
 }
 
 function enrichParagraph(text: string) {
-  return text
+  // Escape dulu: teks artikel tidak boleh membawa markup. Anchor di bawah ditulis
+  // sendiri oleh kode dan aman disisipkan setelah escape.
+  return escapeHtml(text)
     .replace(
       /halaman prestasi siswa/gi,
       '<a href="/prestasi-siswa" class="text-(--color-forest-600) dark:text-(--color-forest-400) font-semibold hover:underline">halaman prestasi siswa</a>'

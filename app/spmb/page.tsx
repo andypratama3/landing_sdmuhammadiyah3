@@ -3,22 +3,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SpmbPage } from '@/components/spmb/spmb'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import {
-  Calendar,
-  CheckCircle2,
-  FileText,
-  Users,
-  DollarSign,
-  Clock,
-  Phone,
-  Mail,
-  MessageCircle,
-  Upload,
-  ArrowRight,
-  CheckCheck,
-  Shield,
-  Zap
-} from "lucide-react"
+import { Calendar, CheckCircle2, FileText, Users, DollarSign, Clock, Phone, Mail, MessageCircle, CheckCheck, Shield } from "lucide-react"
 import Link from "next/link"
 import PageAnimations from "@/components/PageAnimations"
 

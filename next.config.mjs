@@ -105,6 +105,13 @@ const nextConfig = {
         destination: '/jadwal',
         permanent: true,
       },
+      // Rapot dibuka dari portal yang sama dengan tagihan (satu route agar pencarian
+      // NISN + nomor HP tidak hilang saat pindah tab). Sementara, bukan permanen.
+      {
+        source: '/rapot',
+        destination: '/pembayaran?tab=rapot',
+        permanent: false,
+      },
       {
         source: '/sitemap-index.xml',
         destination: '/sitemap.xml',
@@ -123,6 +130,14 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=2592000' }
         ]
       },
+      // Respons API berupa JSON/PDF, bukan halaman: tidak boleh memuat sub-resource
+      // dan tidak boleh di-frame. Rute PDF orang tua dikecualikan (perlu tampil di viewer).
+      {
+        source: '/api/:path((?!parent/).*)',
+        headers: [
+          { key: 'Content-Security-Policy', value: "default-src 'none'; frame-ancestors 'none'" },
+        ],
+      },
       // Security headers for all routes
       {
         source: '/:path*',
@@ -138,10 +153,6 @@ const nextConfig = {
           {
             key: 'X-Frame-Options',
             value: 'SAMEORIGIN'
-          },
-          {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
           },
 
           {

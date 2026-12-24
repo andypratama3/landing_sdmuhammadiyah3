@@ -2,6 +2,8 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import { useMediaQuery } from "@/lib/use-media-query"
+import { useIsClient } from "@/lib/use-is-client"
 
 interface PlayfulVideoProps {
   /** 1080p, untuk layar >=1024px */
@@ -29,26 +31,19 @@ const HD_QUERY = "(min-width: 1024px)"
  * layar — 1080p di desktop, 720p di ponsel — supaya HD tidak membebani ponsel.
  */
 export function PlayfulVideo({ srcHd, srcSd, poster, alt = "", className = "", sizes = "100vw", priority = false }: PlayfulVideoProps) {
-  const [motionOk, setMotionOk] = useState(false)
+  const isClient = useIsClient()
+  const prefersReduced = useMediaQuery(REDUCED)
+  const isHd = useMediaQuery(HD_QUERY)
+  const motionOk = isClient && !prefersReduced
+  const activeSrc = isClient ? (isHd ? srcHd : srcSd) : null
   const [loadVideo, setLoadVideo] = useState(false)
   const [canPlay, setCanPlay] = useState(false)
-  const [activeSrc, setActiveSrc] = useState<string | null>(null)
-
-  useEffect(() => {
-    const media = window.matchMedia(REDUCED)
-    const sync = () => setMotionOk(!media.matches)
-    sync()
-    media.addEventListener("change", sync)
-    return () => media.removeEventListener("change", sync)
-  }, [])
 
   useEffect(() => {
     if (!motionOk) return
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
     if (conn?.saveData) return
     if (conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g") return
-
-    setActiveSrc(window.matchMedia(HD_QUERY).matches ? srcHd : srcSd)
 
     const start = () => setLoadVideo(true)
     const w = window as unknown as {
@@ -61,7 +56,7 @@ export function PlayfulVideo({ srcHd, srcSd, poster, alt = "", className = "", s
     }
     const t = window.setTimeout(start, 1500)
     return () => window.clearTimeout(t)
-  }, [motionOk, srcHd, srcSd])
+  }, [motionOk])
 
   return (
     <>

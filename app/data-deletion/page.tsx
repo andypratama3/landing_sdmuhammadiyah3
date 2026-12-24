@@ -62,7 +62,7 @@ export default function DataDeletionPage() {
               </div>
 
               <div className="mb-6 space-y-3">
-                <h4 className="font-semibold">Opsi A — Admin sekolah (disarankan)</h4>
+                <h4 className="font-semibold">Opsi A - Admin sekolah (disarankan)</h4>
                 <ul className="space-y-2 text-sm list-disc list-inside text-muted-foreground">
                   <li>Masuk ke dashboard → Pengaturan Sistem → Integrasi Instagram</li>
                   <li>Klik <strong>Disconnect</strong> untuk mencabut koneksi dan menghentikan pemakaian API</li>
@@ -73,7 +73,7 @@ export default function DataDeletionPage() {
               </div>
 
               <div className="mb-6 space-y-3">
-                <h4 className="font-semibold">Opsi B — Permintaan email</h4>
+                <h4 className="font-semibold">Opsi B - Permintaan email</h4>
                 <ul className="space-y-2 text-sm list-disc list-inside text-muted-foreground">
                   <li>
                     Kirim email ke <strong>privacy@sdmuhammadiyah3smd.com</strong> atau{" "}
@@ -91,7 +91,7 @@ export default function DataDeletionPage() {
               </div>
 
               <div className="space-y-3">
-                <h4 className="font-semibold">Opsi C — Callback dari Meta</h4>
+                <h4 className="font-semibold">Opsi C - Callback dari Meta</h4>
                 <ul className="space-y-2 text-sm list-disc list-inside text-muted-foreground">
                   <li>
                     Jika Meta mengirim permintaan penghapusan bertanda tangan ke webhook kami, kami membuat
@@ -137,7 +137,7 @@ export default function DataDeletionPage() {
                     <Link href="/terms-of-service" className="underline text-primary">
                       Syarat dan Ketentuan
                     </Link>
-                    {" · "}
+                    {" | "}
                     <Link href="/privacy-policy" className="underline text-primary">
                       Kebijakan Privasi
                     </Link>

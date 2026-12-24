@@ -47,7 +47,7 @@ export default function GaleriDetailPage() {
     loading: galleryLoading,
     error: galleryError,
     refetch: refetchGallery
-  } = useApi<{ data: Gallery }>(`/gallery/${slug}`, {
+  } = useApi<{ data: Gallery }>(`/gallery/${encodeURIComponent(slug)}`, {
     cache: true,
     cacheTTL: 300000,
     immediate: !!slug
@@ -150,7 +150,7 @@ export default function GaleriDetailPage() {
   const relatedQueryString = useMemo(() => {
     if (!gallery?.gallery_kategori || gallery.gallery_kategori.length === 0) return ''
     const categoryName = gallery.gallery_kategori[0].name
-    return `category=${categoryName.toLowerCase()}`
+    return `category=${encodeURIComponent(categoryName.toLowerCase())}`
   }, [gallery?.gallery_kategori])
 
   // ✅ Fetch related galleries

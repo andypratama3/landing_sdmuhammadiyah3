@@ -337,7 +337,7 @@ function SpotlightCard({ alumni, rank }: { alumni: Alumni; rank: number }) {
           </h3>
           <p className="text-[10px] font-black uppercase tracking-widest text-white/70">
             Angkatan {alumni.graduation_year}
-            {alumni.class_name && ` · Kelas ${alumni.class_name}`}
+            {alumni.class_name && ` | Kelas ${alumni.class_name}`}
           </p>
         </div>
       </div>

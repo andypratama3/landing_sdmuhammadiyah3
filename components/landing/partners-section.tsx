@@ -111,7 +111,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
         {/* Typographic Heading Section */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <span className="tpl-sticker-sm mb-4 inline-block rounded-full bg-(--tpl-paper) px-4 py-1.5 font-quicksand text-[11px] font-bold uppercase tracking-widest text-(--tpl-ink)">
-            Kemitraan &amp; Sinergi
+            Kemitraan &amp; Kerja Sama
           </span>
           <h2
             id="kemitraan-heading"

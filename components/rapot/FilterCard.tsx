@@ -23,9 +23,9 @@ interface FilterCardProps {
   isTyping: boolean;
 
   // Meta
-  siswaMeta?: any;
+  siswaMeta?: { total?: number } | null;
   siswaList?: SiswaResponse[];
-  siswaResponseObj?: any;
+  siswaResponseObj?: unknown;
 }
 
 export const FilterCard = ({
@@ -128,7 +128,7 @@ export const FilterCard = ({
       </div>
 
       {/* Query Info */}
-      {siswaResponseObj && (
+      {Boolean(siswaResponseObj) && (
         <div className="pt-4 mt-4 text-xs text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800">
           {siswaMeta && (
             <div className="flex items-center justify-between">

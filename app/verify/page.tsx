@@ -205,7 +205,7 @@ export default function VerifyPage() {
                 <div>
                   <p className="text-xs font-black text-foreground">Punya QR Code?</p>
                   <p className="text-[11px] text-muted-foreground font-medium leading-relaxed mt-0.5">
-                    Scan dengan kamera HP — halaman ini akan otomatis menampilkan hasil verifikasi.
+                    Scan dengan kamera HP - halaman ini akan otomatis menampilkan hasil verifikasi.
                   </p>
                 </div>
               </div>

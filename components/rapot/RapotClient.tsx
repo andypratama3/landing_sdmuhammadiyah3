@@ -22,7 +22,7 @@ export const RapotHierarchySystem = ({
   const [selectedYear, setSelectedYear] = useState('');
   const [selectedClass, setSelectedClass] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedStudents, setExpandedStudents] = useState(new Set());
+  const [expandedStudents, setExpandedStudents] = useState(new Set<string>());
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const debouncedSearchQuery = useDebounce(searchQuery, 500);

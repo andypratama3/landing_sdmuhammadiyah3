@@ -30,24 +30,24 @@ async function TenagaPendidikanContent({ searchParams }: { searchParams: { [key:
   // Extract hierarchical data from API response
   const hierarchyData = (() => {
     if (!tenagaPendidikanResponse?.data) return []
-    const dataArray = (tenagaPendidikanResponse as any)?.data || tenagaPendidikanResponse
+    const dataArray: unknown = tenagaPendidikanResponse.data || tenagaPendidikanResponse
     return Array.isArray(dataArray) ? dataArray : []
   })()
 
   // Process hierarchy data to include full image URLs & filter out categories with 0 staff
   const processedHierarchyData = (() => {
-    const processNode = (node: any): StrukturNode | null => {
+    const processNode = (node: RawStrukturNode): StrukturNode | null => {
       const processedChildren = (node.children || [])
         .map(processNode)
         .filter((child: StrukturNode | null): child is StrukturNode => child !== null)
 
-      const staffList = (node.staff || []).map((staff: any) => ({
-        id: staff.id || staff.slug,
-        name: staff.name,
+      const staffList = (node.staff || []).map((staff: RawStaff) => ({
+        id: staff.id || staff.slug || '',
+        name: staff.name ?? '',
         position: staff.jabatan || staff.position || node.name,
         image: resolveImageUrl(staff.foto || staff.image, "img/tenagapendidikan"),
         category: staff.jabatan || staff.category || node.name,
-        slug: staff.slug,
+        slug: staff.slug || '',
         description: staff.description || "",
       }))
 
@@ -57,9 +57,9 @@ async function TenagaPendidikanContent({ searchParams }: { searchParams: { [key:
       }
 
       return {
-        id: node.id || node.slug,
+        id: node.id || node.slug || '',
         name: node.name,
-        slug: node.slug,
+        slug: node.slug || '',
         staff: staffList,
         children: processedChildren
       }
@@ -114,7 +114,7 @@ async function TenagaPendidikanContent({ searchParams }: { searchParams: { [key:
                   Tenaga <br /> <span className="text-(--color-sun-200)">Kependidikan</span>
                 </h1>
                 <p className="page-hero-description text-white/95 text-xl font-medium max-w-2xl mb-10 leading-relaxed drop-shadow-sm">
-                  Dedikasi tinggi dan pelayanan sepenuh hati untuk mendukung kelancaran seluruh operasional dan administrasi Sekolah Dasar Muhammadiyah 3.
+                  Staf kami membantu kelancaran operasional dan administrasi Sekolah Dasar Muhammadiyah 3.
                 </p>
 
                 <div className="flex flex-wrap gap-4">
@@ -139,7 +139,7 @@ async function TenagaPendidikanContent({ searchParams }: { searchParams: { [key:
                 <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6 text-gray-900 group-hover:rotate-12 transition-transform">
                   <Award className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-black text-gray-900 leading-tight uppercase tracking-tight">Dedikasi</h3>
+                <h3 className="text-2xl font-black text-gray-900 leading-tight uppercase tracking-tight">Pelayanan</h3>
                 <p className="text-sm font-medium text-gray-800 mt-2">Mendukung Visi Sekolah Kreatif</p>
               </div>
             </div>
@@ -259,6 +259,10 @@ async function TenagaPendidikanContent({ searchParams }: { searchParams: { [key:
     </div>
   )
 }
+
+/** Bentuk mentah node struktur dari backend sebelum diproses */
+type RawStaff = { id?: string; slug?: string; name?: string; jabatan?: string; position?: string; foto?: string; image?: string; category?: string; description?: string }
+type RawStrukturNode = { id?: string; slug?: string; name: string; children?: RawStrukturNode[]; staff?: RawStaff[] }
 
 export default async function TenagaPendidikanPage({ searchParams }: TenagaPendidikanPageProps) {
   const params = await searchParams || {}

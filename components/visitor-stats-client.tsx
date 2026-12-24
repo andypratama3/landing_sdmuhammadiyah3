@@ -18,17 +18,26 @@ function FlipDigit({ digit }: { digit: string }) {
   const [displayed, setDisplayed] = useState(digit);
   const [incoming, setIncoming] = useState(digit);
   const [animating, setAnimating] = useState(false);
+  const [prevDigit, setPrevDigit] = useState(digit);
 
+  // Digit berubah: mulai animasi saat render (pola adjust-state-during-render)
+  if (digit !== prevDigit) {
+    setPrevDigit(digit);
+    if (digit !== displayed) {
+      setIncoming(digit);
+      setAnimating(true);
+    }
+  }
+
+  // Selesaikan animasi setelah 700ms (timer = sistem eksternal, boleh di effect)
   useEffect(() => {
-    if (digit === displayed) return;
-    setIncoming(digit);
-    setAnimating(true);
+    if (!animating) return;
     const timer = setTimeout(() => {
-      setDisplayed(digit);
+      setDisplayed(incoming);
       setAnimating(false);
     }, 700);
     return () => clearTimeout(timer);
-  }, [digit, displayed]);
+  }, [animating, incoming]);
 
   if (digit === "." || digit === ",") {
     return <span className="opacity-50">{digit}</span>;

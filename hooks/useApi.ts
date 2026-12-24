@@ -44,10 +44,7 @@ async function ensureAuthenticated(): Promise<void> {
 
   // Token disimpan sebagai HttpOnly cookie oleh /api/token — tak perlu
   // diekstrak dari body. Biarkan credential cookie menghandle auth.
-  const data = await res.json().catch(() => null);
-  if (data?.success) {
-    // no-op: cookie sudah di-set server-side
-  }
+  // Respons body tidak dipakai: cookie sudah di-set server-side.
 }
 
 
@@ -69,7 +66,7 @@ export function useApi<T>(
 
   const [data, setData] = useState<T | null>(null);
   const [meta, setMeta] = useState<Pagination | null>(null);
-  const [links, setLinks] = useState<any>(null);
+  const [links, setLinks] = useState<UseApiResult<T>['links']>(null);
   const [response, setResponse] = useState<ApiResponse<T> | null>(null);
   const [loading, setLoading] = useState<boolean>(immediate);
   const [error, setError] = useState<string | null>(null);
@@ -163,6 +160,9 @@ export function useApi<T>(
     mountedRef.current = true;
 
     if (immediate) {
+      // Fetch-on-mount: setLoading(true) di awal fetchData memang harus
+      // tercermin di UI saat request berjalan.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchData();
     }
 
@@ -213,7 +213,7 @@ interface MutationResult<T> {
 }
 // Update bagian useMutation di hooks/useApi.ts
 
-export function useMutation<T, D = any>(
+export function useMutation<T, D = unknown>(
   endpoint: string,
   method: 'POST' | 'PUT' | 'DELETE' = 'POST',
   options: { retryCount?: number; retryDelay?: number } = {}
@@ -247,10 +247,9 @@ export function useMutation<T, D = any>(
           
           // Jika data adalah FormData, gunakan fetch langsung
           if (requestData instanceof FormData) {
-            const baseURL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-            
+            // Base URL sama dengan ApiClient (termasuk rewrite /api-proxy di browser)
             // Auth via HttpOnly cookie (credentials: include) — token tak perlu header
-            const fetchResponse = await fetch(`${baseURL}${endpoint}`, {
+            const fetchResponse = await fetch(`${ApiClient.getBaseUrl()}${endpoint}`, {
               method,
               body: requestData,
               credentials: 'include',
@@ -348,44 +347,49 @@ interface MultiApiRequest {
 }
 
 interface MultiApiResult {
-  data: Record<string, any>;
+  data: Record<string, unknown>;
   meta: Record<string, Pagination>;
-  links: Record<string, any>;
-  responses: Record<string, ApiResponse<any>>;
+  links: Record<string, UseApiResult<unknown>['links']>;
+  responses: Record<string, ApiResponse<unknown>>;
   loading: boolean;
   errors: Record<string, string>;
   refetchAll: () => Promise<void>;
 }
 
 export function useMultipleApi(requests: MultiApiRequest[]): MultiApiResult {
-  const [data, setData] = useState<Record<string, any>>({});
+  const [data, setData] = useState<Record<string, unknown>>({});
   const [meta, setMeta] = useState<Record<string, Pagination>>({});
-  const [links, setLinks] = useState<Record<string, any>>({});
-  const [responses, setResponses] = useState<Record<string, ApiResponse<any>>>({});
+  const [links, setLinks] = useState<Record<string, UseApiResult<unknown>['links']>>({});
+  const [responses, setResponses] = useState<Record<string, ApiResponse<unknown>>>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   
   const mountedRef = useRef<boolean>(true);
 
+  // Dependency berbasis isi (bukan referensi array): pemanggil yang menulis
+  // array literal di setiap render tidak memicu refetch tanpa henti.
+  const requestsKey = JSON.stringify(requests);
+
   const fetchAll = useCallback(async () => {
+    const list: MultiApiRequest[] = JSON.parse(requestsKey);
     // Validate requests is an array
-    if (!Array.isArray(requests)) {
+    if (!Array.isArray(list)) {
       console.error('useMultipleApi: requests must be an array');
       setLoading(false);
       return;
     }
 
     setLoading(true);
-    const newData: Record<string, any> = {};
+    const newData: Record<string, unknown> = {};
     const newMeta: Record<string, Pagination> = {};
-    const newLinks: Record<string, any> = {};
-    const newResponses: Record<string, ApiResponse<any>> = {};
+    const newLinks: Record<string, UseApiResult<unknown>['links']> = {};
+    const newResponses: Record<string, ApiResponse<unknown>> = {};
     const newErrors: Record<string, string> = {};
 
     await Promise.all(
-      requests.map(async ({ endpoint, key, options = {} }) => {
+      list.map(async ({ endpoint, key, options = {} }) => {
         try {
-          const response = await ApiClient.get(endpoint, options);
+          const response = await ApiClient.get<unknown>(endpoint, options);
           
           if (response.success && response.data) {
             newData[key] = response.data;
@@ -410,10 +414,11 @@ export function useMultipleApi(requests: MultiApiRequest[]): MultiApiResult {
       setErrors(newErrors);
       setLoading(false);
     }
-  }, [requests]);
+  }, [requestsKey]);
 
   useEffect(() => {
     mountedRef.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount
     fetchAll();
 
     return () => {

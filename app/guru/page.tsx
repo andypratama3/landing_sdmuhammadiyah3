@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, BookOpen, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { getCachedData, buildCacheKey, getCacheVersion } from "@/lib/redis-cache";
+import { getCachedData } from "@/lib/redis-cache";
 import { authenticatedFetch } from "@/lib/server-api";
 import { GuruFilterClient } from "@/components/guru/GuruFilterClient";
 import { GuruGridClient } from "@/components/guru/GuruGridClient";
@@ -50,16 +50,10 @@ export default async function GuruPage({
   let errorState = false;
 
   try {
-    const listVersion = await getCacheVersion('guru:list');
-    
-    // Normalize and generate a collision-proof hexadecimal deterministic key
-    const cacheKeyPelajaran = 'guru:pelajaran:v1:all'; // Doesn't require deep parametrization 
-    const cacheKeyGurus = 'guru:data:v1:all'; // Static cache since we filter client-side
-
-    // Await all parallel API requests executing over dual-layer Redis/Next Cache
+    // Versi/namespace invalidasi ditangani di lib/redis-cache.ts
     [pelajarans, gurus] = await Promise.all([
-      getCachedData(cacheKeyPelajaran, fetchPelajarans, { ttlSeconds: 3600 }),
-      getCachedData(cacheKeyGurus, fetchGurus, { ttlSeconds: 60 }),
+      getCachedData('guru:pelajaran:all', fetchPelajarans, { ttlSeconds: 3600 }),
+      getCachedData('guru:data:all', fetchGurus, { ttlSeconds: 60 }),
     ]);
   } catch (err) {
     errorState = true;
@@ -86,7 +80,7 @@ export default async function GuruPage({
                   Guru Kreatif <br /> SD Muhammadiyah 3
                 </h1>
                 <p className="page-hero-description text-white/95 text-lg font-medium max-w-xl leading-relaxed drop-shadow-sm">
-                  Tim pengajar profesional spesialis yang berdedikasi tinggi dalam mendidik dan membentuk generasi cerdas, inovatif, dan berakhlak mulia.
+                  Tim pengajar yang mendampingi siswa tumbuh menjadi pribadi yang cerdas, kreatif, dan berakhlak mulia.
                 </p>
               </div>
             </div>

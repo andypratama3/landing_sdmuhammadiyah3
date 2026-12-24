@@ -6,7 +6,7 @@ import { BASE_URL } from '@/lib/school-info'
 export const metadata: Metadata = pageMetadata({
   title: 'Tenaga Pendidikan SD Muhammadiyah 3 Samarinda',
   description:
-    'Struktur organisasi dan tenaga pendidikan SD Muhammadiyah 3 Samarinda — tim profesional mendukung pendidikan Islam terbaik.',
+    'Struktur organisasi dan tenaga pendidikan SD Muhammadiyah 3 Samarinda - tim profesional mendukung pendidikan Islam terbaik.',
   path: '/tenaga-pendidikan',
   keywords: ['tenaga pendidikan', 'struktur organisasi sekolah'],
 })

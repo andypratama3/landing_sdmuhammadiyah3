@@ -388,7 +388,7 @@ export default function GaleriPage({
                           {/* Categories badges */}
                           {item.gallery_kategori && item.gallery_kategori.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                              {item.gallery_kategori.slice(0, 3).map((cat: any) => (
+                              {item.gallery_kategori.slice(0, 3).map((cat: { id?: number | string; name: string }) => (
                                 <Badge
                                   key={cat.id}
                                   className="bg-(--color-forest-450)/10 dark:bg-(--color-forest-450)/20 text-(--color-forest-450) border-(--color-forest-450)/10 text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md"

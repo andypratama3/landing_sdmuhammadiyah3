@@ -1,9 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useConsent } from '@/lib/cookie-consent';
 
 const VisitorTracker = () => {
+  const consent = useConsent();
+
   useEffect(() => {
+    // Penghitung pengunjung dianggap analitik: hanya jalan setelah 'accepted'
+    if (consent !== 'accepted') return;
     const today = new Date().toISOString().split('T')[0];
     const lastTracked = localStorage.getItem('visitor_tracked_date');
 
@@ -21,7 +26,7 @@ const VisitorTracker = () => {
     } else {
       setTimeout(send, 3000);
     }
-  }, []);
+  }, [consent]);
 
   return null;
 };

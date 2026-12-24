@@ -18,7 +18,7 @@ async function fetchPrestasi(slug: string): Promise<PrestasiSiswa | null> {
     'https://app.sdmuhammadiyah3smd.com/api/v2'
   try {
     const token = await getSystemAuthToken()
-    const res = await fetch(`${apiUrl}/prestasi/siswa/${slug}`, {
+    const res = await fetch(`${apiUrl}/prestasi/siswa/${encodeURIComponent(slug)}`, {
       headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       next: { revalidate: 3600 },
     })
@@ -33,7 +33,7 @@ async function fetchPrestasi(slug: string): Promise<PrestasiSiswa | null> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const prestasi = await fetchPrestasi(slug)
-  if (!prestasi?.name) return { title: 'Prestasi Tidak Ditemukan' }
+  if (!prestasi?.name) return { title: 'Prestasi Tidak Ditemukan', robots: { index: false, follow: false } }
   return generatePrestasiSiswaMetadata(prestasi)
 }
 

@@ -57,8 +57,8 @@ export function proxy(request: NextRequest) {
 
   // Only set Permissions-Policy in middleware (not in next.config.js to avoid duplicates)
   const permissionsPolicy = isDevelopment
-    ? 'geolocation=(), microphone=(), camera=(), execution-while-not-rendered=(), execution-while-out-of-viewport=()'
-    : 'geolocation=(), microphone=(), camera=()'
+    ? 'geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), execution-while-not-rendered=(), execution-while-out-of-viewport=()'
+    : 'geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()'
   response.headers.set('Permissions-Policy', permissionsPolicy)
 
   if (isMaintenance) {

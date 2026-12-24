@@ -26,10 +26,28 @@ import {
   Shield,
   CheckCircle,
   Eye,
+  type LucideIcon,
 } from "lucide-react"
 
 import { PrestasiSekolah } from '@/types'
 import { useApi } from "@/hooks/useApi"
+
+type CategoryIconKey = 'award' | 'star' | 'shield' | 'check'
+
+const CATEGORY_ICONS: Record<CategoryIconKey, LucideIcon> = {
+  award: Award,
+  star: Star,
+  shield: Shield,
+  check: CheckCircle,
+}
+
+function getCategoryIconKey(categoryName: string): CategoryIconKey {
+  const name = (categoryName ?? '').toLowerCase()
+  if (name.includes('akreditasi')) return 'award'
+  if (name.includes('penghargaan') || name.includes('award')) return 'star'
+  if (name.includes('sertifikat') || name.includes('ramah')) return 'shield'
+  return 'check'
+}
 
 export default function PrestasiSekolahDetailPage() {
   const params = useParams()
@@ -41,7 +59,7 @@ export default function PrestasiSekolahDetailPage() {
     loading: prestasiLoading,
     error: prestasiError,
     refetch: refetchPrestasi
-  } = useApi<{ data: PrestasiSekolah }>(`/prestasi/sekolah/${slug}`, {
+  } = useApi<{ data: PrestasiSekolah }>(`/prestasi/sekolah/${encodeURIComponent(slug)}`, {
     cache: true,
     cacheTTL: 300000,
     immediate: !!slug
@@ -82,8 +100,8 @@ export default function PrestasiSekolahDetailPage() {
     let dataArray: PrestasiSekolah[] = []
     if (Array.isArray(relatedResponse)) {
       dataArray = relatedResponse
-    } else if ((relatedResponse as any).data && Array.isArray((relatedResponse as any).data)) {
-      dataArray = (relatedResponse as any).data
+    } else if (Array.isArray((relatedResponse as { data?: unknown }).data)) {
+      dataArray = (relatedResponse as { data: PrestasiSekolah[] }).data
     }
 
     const filtered = dataArray.filter((item) => item.id !== prestasi.id)
@@ -104,28 +122,14 @@ export default function PrestasiSekolahDetailPage() {
     }
   }
 
-  // Get category icon
-  const getCategoryIcon = (categoryName: string) => {
-    const name = (categoryName ?? '').toLowerCase()
-    if (name.includes('akreditasi')) return Award
-    if (name.includes('penghargaan') || name.includes('award')) return Star
-    if (name.includes('sertifikat') || name.includes('ramah')) return Shield
-    return CheckCircle
-  }
-
   // Meta info
   const pageTitle = prestasi
     ? `${prestasi.name} - Prestasi Sekolah - SD Muhammadiyah 3 Samarinda`
     : "Prestasi Sekolah - SD Muhammadiyah 3 Samarinda"
 
-  const pageDescription = useMemo(() => {
-    if (!prestasi?.description) return prestasi?.name || ""
-    try {
-      return prestasi.description.replace(/<[^>]*>/g, "").slice(0, 160)
-    } catch {
-      return prestasi.name || ""
-    }
-  }, [prestasi?.description, prestasi?.name])
+  const pageDescription = prestasi?.description
+    ? prestasi.description.replace(/<[^>]*>/g, "").slice(0, 160)
+    : prestasi?.name || ""
 
   // Share handlers
   const handleShare = (platform: 'facebook' | 'twitter' | 'linkedin' | 'native') => {
@@ -239,7 +243,7 @@ export default function PrestasiSekolahDetailPage() {
   }
 
   const IconComponent = prestasi.kategori && prestasi.kategori.length > 0
-    ? getCategoryIcon(prestasi.kategori[0].name)
+    ? CATEGORY_ICONS[getCategoryIconKey(prestasi.kategori[0].name)]
     : Award
 
   return (
@@ -252,7 +256,7 @@ export default function PrestasiSekolahDetailPage() {
       {/* Main Content */}
       <PageHeader
         title={prestasi?.name || "Prestasi Sekolah"}
-        description="Pengakuan atas Dedikasi Pendidikan Berkualitas"
+        description="Penghargaan Sekolah SD Muhammadiyah 3 Samarinda"
         breadcrumbs={[{ label: "Beranda", href: "/" }, { label: "Prestasi Sekolah", href: "/prestasi-sekolah" }, { label: prestasi?.name }]}
       />
 
@@ -460,7 +464,7 @@ export default function PrestasiSekolahDetailPage() {
                   <CardContent className="space-y-4">
                     {relatedPrestasi.map((item) => {
                       const RelatedIcon = item.kategori && item.kategori.length > 0
-                        ? getCategoryIcon(item.kategori[0].name)
+                        ? CATEGORY_ICONS[getCategoryIconKey(item.kategori[0].name)]
                         : Award
 
                       return (

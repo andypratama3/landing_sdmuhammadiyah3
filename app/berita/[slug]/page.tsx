@@ -12,7 +12,7 @@ import { PageHeader } from "@/components/page-header";
 import { BeritaShareClient } from "@/components/berita/BeritaShareClient";
 import { BeritaImageZoom } from "@/components/berita/BeritaImageZoom";
 import { getCachedData } from "@/lib/redis-cache";
-import { getSystemAuthToken } from "@/lib/server-api";
+import { authenticatedFetch, LANDING_TAG } from "@/lib/server-api";
 import { resolveImageUrl } from "@/lib/image-url";
 import { generateBeritaMetadata, generateArticleJsonLd } from "@/lib/metadata-helpers";
 import { JsonLd } from "@/components/JsonLd";
@@ -31,7 +31,7 @@ export async function generateMetadata(
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
   const berita = await fetchBeritaBySlug(slug);
-  if (!berita?.judul) return { title: "Berita Tidak Ditemukan" };
+  if (!berita?.judul) return { title: "Berita Tidak Ditemukan", robots: { index: false, follow: false } };
   return generateBeritaMetadata(berita);
 }
 
@@ -49,17 +49,18 @@ function unwrapBeritaDetail(json: unknown): Berita | null {
   return null;
 }
 
+/** Satu-satunya jalur fetch detail berita (dipakai metadata & halaman). */
+async function requestBeritaDetail(slug: string, revalidate: number): Promise<Berita | null> {
+  const res = await authenticatedFetch(`/berita/${encodeURIComponent(slug)}`, {
+    next: { revalidate, tags: [LANDING_TAG] },
+  });
+  if (!res.ok) throw new Error(`Gagal mengambil berita detail (${res.status})`);
+  return unwrapBeritaDetail(await res.json());
+}
+
 async function fetchBeritaBySlug(slug: string): Promise<Berita | null> {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://app.sdmuhammadiyah3smd.com/api/v2";
   try {
-    const token = await getSystemAuthToken();
-    const res = await fetch(`${apiUrl}/berita/${slug}`, {
-      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return null;
-    const responseData = await res.json();
-    return unwrapBeritaDetail(responseData);
+    return await requestBeritaDetail(slug, 3600);
   } catch {
     return null;
   }
@@ -68,23 +69,14 @@ async function fetchBeritaBySlug(slug: string): Promise<Berita | null> {
 export default async function BeritaDetailPage({ params }: Props) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://app.sdmuhammadiyah3smd.com/api/v2";
-
-  // Double layered Redis caching architecture guaranteeing safety
-  const fetchBeritaDetail = async () => {
-    const token = await getSystemAuthToken();
-    const res = await fetch(`${apiUrl}/berita/${slug}`, { 
-      headers: { ...(token ? { 'Authorization': `Bearer ${token}` } : {}) },
-      next: { revalidate: 60 } 
-    });
-    if (!res.ok) throw new Error("Gagal mengambil berita detail");
-    const json = await res.json();
-    return unwrapBeritaDetail(json);
-  };
 
   let berita: Berita | null = null;
   try {
-    berita = await getCachedData(`berita:detail:${slug}`, fetchBeritaDetail, { ttlSeconds: 60 });
+    berita = await getCachedData(
+      `berita:detail:${slug}`,
+      () => requestBeritaDetail(slug, 60),
+      { ttlSeconds: 60 }
+    );
   } catch {
     // Error fetching berita
   }
@@ -94,17 +86,17 @@ export default async function BeritaDetailPage({ params }: Props) {
   }
 
   // Fetch related articles utilizing same category safely caching over DB strain
-  const fetchRelatedBerita = async () => {
-    const token = await getSystemAuthToken();
-    const res = await fetch(`${apiUrl}/berita?category=${encodeURIComponent(berita!.category || '')}`, {
-      headers: { ...(token ? { 'Authorization': `Bearer ${token}` } : {}) },
-      next: { revalidate: 60 }
-    });
+  const fetchRelatedBerita = async (): Promise<Berita[]> => {
+    const res = await authenticatedFetch(
+      `/berita?category=${encodeURIComponent(berita!.category || '')}`,
+      { next: { revalidate: 60, tags: [LANDING_TAG] } }
+    );
     if (!res.ok) return [];
-    const json = await res.json();
-    const arr = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
-    // Filter self off natively
-    return arr.filter((b: Berita) => b.id !== berita!.id).slice(0, 3);
+    const json: unknown = await res.json();
+    const data = (json as { data?: unknown })?.data;
+    const arr: Berita[] = Array.isArray(data) ? data : Array.isArray(json) ? (json as Berita[]) : [];
+    // Buang artikel itu sendiri, ambil 3 teratas
+    return arr.filter((b) => b.id !== berita!.id).slice(0, 3);
   };
 
   let relatedBerita: Berita[] = [];

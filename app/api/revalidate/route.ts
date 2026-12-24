@@ -1,53 +1,66 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath, revalidateTag } from 'next/cache'
+import crypto from 'crypto'
+import { bumpCacheVersion, GLOBAL_CACHE_PREFIX } from '@/lib/redis-cache'
 
 /**
  * POST /api/revalidate
  * On-demand revalidation webhook dari backend ProductSchool.
  *
- * Backend mengirim sinyal ini SETIAP data landing berubah (postingan,
- * alumni, berita, galeri, prestasi, guru, jadwal, kalender, rapor, dll.)
- * sehingga semua halaman ISR (revalidate 3600) langsung ter-refresh tanpa
- * menunggu jendela cache — data tetap realtime walau ada cache.
- *
- * Body JSON:
+ * Body JSON (semua opsional):
  *   { "secret": "xxx", "tags": ["landing"], "paths": ["/alumni"] }
  *
- * Field opsional. Jika "tags" berisi "landing" (atau kosong), SEMUA halaman
- * landing yang ter-tag ikut direvalidasi. Header "Authorization: Bearer <secret>"
- * juga diterima sebagai alternatif.
+ * Secret diterima via header "Authorization: Bearer <secret>" (utama) atau
+ * field body "secret". Query string TIDAK diterima karena akan tercatat di log.
+ *
+ * - tags berisi "landing" atau tags & paths keduanya kosong → refresh penuh
+ *   seluruh halaman landing + invalidasi cache Redis.
+ * - paths saja → hanya path tersebut yang direvalidasi (plus cache Redis).
  */
 const LANDING_PATHS = [
   '/',
+  '/alumni',
   '/berita',
-  '/galeri',
-  '/prestasi',
-  '/guru',
-  '/tenaga-pendidikan',
   '/ekstrakurikuler',
   '/fasilitas',
+  '/galeri',
+  '/guru',
   '/jadwal',
   '/kalender-akademik',
-  '/alumni',
   '/kontak',
   '/pembayaran',
+  '/prestasi-siswa',
+  '/prestasi-sekolah',
+  '/profil',
   '/rapot',
-  '/spmb',
+  '/tenaga-pendidikan',
+  '/tentang',
 ]
 
 interface RevalidateBody {
-  secret?: string
-  tags?: unknown[]
-  paths?: unknown[]
+  secret?: unknown
+  tags?: unknown
+  paths?: unknown
 }
 
 function readSecret(req: NextRequest, body: RevalidateBody | null): string | null {
   const bearer = req.headers.get('authorization')
   if (bearer && bearer.startsWith('Bearer ')) return bearer.slice(7).trim()
   if (body && typeof body.secret === 'string') return body.secret.trim()
-  const q = req.nextUrl.searchParams.get('secret')
-  if (q) return q.trim()
   return null
+}
+
+/** Bandingkan secret dengan waktu konstan (hash dulu agar panjang selalu sama). */
+function secretsMatch(provided: string, expected: string): boolean {
+  const a = crypto.createHash('sha256').update(provided).digest()
+  const b = crypto.createHash('sha256').update(expected).digest()
+  return crypto.timingSafeEqual(a, b)
+}
+
+function toStringArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((v): v is string => typeof v === 'string' && v.length > 0)
+    : []
 }
 
 export async function POST(req: NextRequest) {
@@ -61,26 +74,22 @@ export async function POST(req: NextRequest) {
 
   let body: RevalidateBody | null = null
   try {
-    body = await req.json() as RevalidateBody
+    body = (await req.json()) as RevalidateBody
   } catch {
     body = null
   }
 
   const provided = readSecret(req, body)
-  if (!provided || provided !== expected) {
+  if (!provided || !secretsMatch(provided, expected)) {
     return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 })
   }
 
-  const tags: string[] = Array.isArray(body?.tags)
-    ? body.tags.filter((t: unknown): t is string => typeof t === 'string')
-    : []
-  const paths: string[] = Array.isArray(body?.paths)
-    ? body.paths.filter((p: unknown): p is string => typeof p === 'string')
-    : []
+  const tags = toStringArray(body?.tags)
+  const paths = toStringArray(body?.paths)
+  const fullRefresh = tags.includes('landing') || (tags.length === 0 && paths.length === 0)
 
   try {
-    if (tags.includes('landing') || tags.length === 0) {
-      // Full-site refresh: semua halaman yang ter-tag "landing" + daftar rute utama.
+    if (fullRefresh) {
       revalidateTag('landing', { expire: 0 })
       for (const p of LANDING_PATHS) revalidatePath(p)
     }
@@ -91,11 +100,21 @@ export async function POST(req: NextRequest) {
     }
     for (const p of paths) revalidatePath(p)
 
-    return NextResponse.json({ success: true, revalidated: true, tags, paths })
+    // Invalidasi cache Redis (key di-scope dengan versi global)
+    await bumpCacheVersion(GLOBAL_CACHE_PREFIX)
+
+    return NextResponse.json({
+      success: true,
+      revalidated: true,
+      full_refresh: fullRefresh,
+      tags,
+      paths,
+    })
   } catch (err: unknown) {
     const errorMessage = err instanceof Error ? err.message : String(err)
+    console.error('[revalidate] Gagal:', errorMessage)
     return NextResponse.json(
-      { success: false, message: 'Revalidation failed', error: errorMessage },
+      { success: false, message: 'Revalidation failed' },
       { status: 500 }
     )
   }

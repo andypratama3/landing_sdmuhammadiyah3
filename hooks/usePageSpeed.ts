@@ -23,8 +23,8 @@ function reportMetric(name: MetricName, value: number) {
     console.log(`[Web Vitals] ${emoji} ${name}: ${value.toFixed(2)} (${rating})`)
   }
 
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    ;(window as any).gtag('event', name, {
+  if (typeof window !== 'undefined' && window.gtag) {
+    ;window.gtag('event', name, {
       event_category: 'Web Vitals',
       value: Math.round(name === 'CLS' ? value * 1000 : value),
       metric_rating: rating,

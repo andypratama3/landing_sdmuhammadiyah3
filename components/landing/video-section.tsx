@@ -23,7 +23,7 @@ export function VideoSection() {
           id="profil-video-heading"
           className="max-w-xl text-balance font-baloo2 text-[clamp(1.9rem,4.4vw,3.1rem)] font-medium uppercase tracking-tight text-(--tpl-green-text)"
         >
-          Sekolah yang bisa dilihat, bukan hanya dijanjikan
+          Sekolah yang bisa dilihat langsung
         </h2>
         <div className="video-container relative mx-auto mt-10 aspect-video max-w-4xl overflow-hidden rounded-[28px] border-2 border-[#191717] bg-(--tpl-ink) shadow-[4px_5px_0_0_#191717]">
           {play ? (

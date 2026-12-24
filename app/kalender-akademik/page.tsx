@@ -106,7 +106,7 @@ export default function KalenderAkademikPage() {
                   Kalender <br /> <span className="text-(--color-sun-200)">Akademik</span>
                 </h1>
                 <p className="text-white/95 text-lg font-medium max-w-xl leading-relaxed drop-shadow-sm">
-                  Agenda resmi tahun ajaran berjalan — ujian, kegiatan sekolah, hari libur nasional, dan perayaan.
+                  Agenda resmi tahun ajaran berjalan - ujian, kegiatan sekolah, hari libur nasional, dan perayaan.
                 </p>
               </div>
             </div>

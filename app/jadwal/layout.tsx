@@ -6,7 +6,7 @@ import { BASE_URL } from '@/lib/school-info'
 export const metadata: Metadata = pageMetadata({
   title: 'Jadwal Kelas 1-6 | SD Muhammadiyah 3 Samarinda',
   description:
-    'Jadwal pelajaran SD Muhammadiyah 3 Samarinda untuk kelas 1-6, tahun ajaran berjalan. Interaktif dan bisa dicetak — cek jadwal anak Anda.',
+    'Jadwal pelajaran SD Muhammadiyah 3 Samarinda untuk kelas 1-6, tahun ajaran berjalan. Interaktif dan bisa dicetak - cek jadwal anak Anda.',
   path: '/jadwal',
   keywords: ['jadwal pelajaran sd', 'jadwal kelas', 'download jadwal pdf', 'jadwal sd samarinda'],
 })

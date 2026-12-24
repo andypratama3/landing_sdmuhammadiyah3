@@ -46,24 +46,23 @@ export function KepalaSekolahSection() {
             <div className="lg:col-span-3 space-y-4 sm:space-y-6 kepala-sekolah-content">
               <div className="rounded-[24px] border-2 border-[#191717] bg-(--tpl-mint) p-4 text-(--tpl-ink) shadow-[4px_5px_0_0_#191717] sm:p-6">
                 <p className="text-base sm:text-lg md:text-xl font-bold italic leading-relaxed">
-                  "Assalamu'alaikum Warahmatullahi Wabarakatuh,"
+                  &quot;Assalamu&apos;alaikum Warahmatullahi Wabarakatuh,&quot;
                 </p>
               </div>
               <div className="space-y-4 sm:space-y-6 text-base sm:text-lg font-medium text-(--tpl-ink)/80 leading-relaxed font-quicksand">
                 <p>
                   Puji syukur kehadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. SD Muhammadiyah 3
-                  Samarinda berkomitmen untuk memberikan pendidikan terbaik bagi putra-putri Anda. Kami tidak hanya
-                  fokus pada pencapaian akademik, tetapi juga pembentukan karakter Islami yang kuat, kreativitas, dan
+                  Samarinda memberikan pendidikan bagi putra-putri Anda. Kami memperhatikan pencapaian akademik sekaligus pembentukan karakter Islami, kreativitas, dan
                   keterampilan abad 21.
                 </p>
                 <p>
-                  Melalui metode pembelajaran yang inovatif berbasis edutainment dan didukung oleh tenaga pengajar
+                  Melalui metode pembelajaran berbasis edutainment dan didukung oleh tenaga pengajar
                   profesional, kami yakin dapat menghasilkan generasi yang cerdas, berakhlak mulia, dan siap menghadapi
                   masa depan dengan penuh percaya diri.
                 </p>
                 <div className="pt-4 sm:pt-6 border-t-2 border-[#191717]/15">
                   <p className="font-baloo2 text-(--tpl-green-text)">
-                    Wassalamu'alaikum Warahmatullahi Wabarakatuh
+                    Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh
                   </p>
                 </div>
               </div>

@@ -48,7 +48,7 @@ export function CalendarSection({ events }: CalendarSectionProps) {
               Agenda sekolah
             </h2>
             <p className="mt-3 max-w-[48ch] text-pretty font-quicksand text-base text-(--tpl-ink)/80">
-              Kalender akademik terdekat — ujian, kegiatan, dan hari libur dari kalender resmi sekolah.
+              Kalender akademik terdekat - ujian, kegiatan, dan hari libur dari kalender resmi sekolah.
             </p>
           </div>
           <Link

@@ -23,10 +23,17 @@ export function GuruFilterClient({
   const [searchInput, setSearchInput] = useState(currentSearch);
   const [isTyping, setIsTyping] = useState(false);
 
-  // Sync search input with URL params when they change externally
-  useEffect(() => {
+  // Sinkron input dengan URL saat query berubah dari luar (pola adjust-state-during-render)
+  const [prevCurrentSearch, setPrevCurrentSearch] = useState(currentSearch);
+  if (prevCurrentSearch !== currentSearch) {
+    setPrevCurrentSearch(currentSearch);
     setSearchInput(currentSearch);
-  }, [currentSearch]);
+  }
+
+  const handleSearchChange = (value: string) => {
+    setSearchInput(value);
+    setIsTyping(value !== currentSearch);
+  };
 
   // Calculate filtered count
   const filteredCount = useMemo(() => {
@@ -53,21 +60,23 @@ export function GuruFilterClient({
     }).length;
   }, [gurus, currentSearch, currentFilter]);
 
-  // Debounce search input and sync to URL query params
+  // Debounce: tulis ke URL hanya jika input benar-benar berbeda dari query saat ini.
+  // Membaca query dari window.location (bukan searchParams) agar push yang sama
+  // tidak memicu efek lagi dan terjadi loop navigasi.
   useEffect(() => {
-    setIsTyping(true);
+    if (searchInput === currentSearch) return;
     const handler = setTimeout(() => {
       setIsTyping(false);
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(window.location.search);
       if (searchInput) params.set("search", searchInput);
       else params.delete("search");
-      
+
       // Update URL without triggering full reload, keeping scroll position
       router.push(`?${params.toString()}`, { scroll: false });
     }, 500);
 
     return () => clearTimeout(handler);
-  }, [searchInput, searchParams, router]);
+  }, [searchInput, currentSearch, router]);
 
   const handleFilterChange = (slug: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -92,11 +101,11 @@ export function GuruFilterClient({
                 placeholder="Cari nama guru..."
                 className="pl-9 sm:pl-10 pr-8 sm:pr-4 border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-full focus:border-(--color-forest-600) focus:ring-2 focus:ring-(--color-forest-600)/20 transition-all dark:text-white h-10 sm:h-11 text-sm"
                 value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
               />
               {searchInput && (
                 <button
-                  onClick={() => setSearchInput("")}
+                  onClick={() => handleSearchChange("")}
                   aria-label="Hapus pencarian"
                   className="absolute min-w-[36px] min-h-[36px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center transition-colors -translate-y-1/2 rounded-full right-1.5 sm:right-1 top-1/2 hover:bg-gray-200"
                 >

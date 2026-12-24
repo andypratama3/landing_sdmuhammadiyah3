@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
+import { useIsMobile } from "@/hooks/use-mobile"
+import { useIsClient } from "@/lib/use-is-client"
 import { motion, AnimatePresence } from "framer-motion"
 import { Book, PenTool, Star, School, Sparkles, GraduationCap, Globe } from "lucide-react"
 
@@ -17,14 +19,10 @@ function seeded(seed: number): number {
 
 export default function Preloader() {
     const [isVisible, setIsVisible] = useState(true)
-    const [radius, setRadius] = useState(130)
-    const [mounted, setMounted] = useState(false)
+    const mounted = useIsClient()
+    const radius = useIsMobile() ? 100 : 130
 
     useEffect(() => {
-        setMounted(true)
-        if (typeof window !== "undefined" && window.innerWidth < 768) {
-            setRadius(100)
-        }
         // Much shorter duration for a snappier feel
         const timer = setTimeout(() => {
             setIsVisible(false)

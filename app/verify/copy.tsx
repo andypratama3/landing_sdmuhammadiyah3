@@ -32,7 +32,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { signature } = await params
   return {
-    title: `Verifikasi Dokumen — ${signature.slice(0, 12)}…`,
+    title: `Verifikasi Dokumen - ${signature.slice(0, 12)}…`,
     description: "Verifikasi keaslian dokumen resmi SD Muhammadiyah 3 Samarinda",
     robots: { index: false, follow: false },
   }

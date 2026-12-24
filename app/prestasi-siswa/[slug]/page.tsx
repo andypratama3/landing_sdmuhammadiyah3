@@ -45,7 +45,7 @@ export default function PrestasiSiswaDetailPage() {
     loading: prestasiLoading,
     error: prestasiError,
     refetch: refetchPrestasi
-  } = useApi<{ data: PrestasiSiswa }>(`/prestasi/siswa/${slug}`, {
+  } = useApi<{ data: PrestasiSiswa }>(`/prestasi/siswa/${encodeURIComponent(slug)}`, {
     cache: true,
     cacheTTL: 300000,
     immediate: !!slug
@@ -65,10 +65,11 @@ export default function PrestasiSiswaDetailPage() {
   }, [prestasiResponse])
 
   // Build query string for related prestasi (same tingkat)
+  const tingkat = prestasi?.tingkat
   const relatedQueryString = useMemo(() => {
-    if (!prestasi?.tingkat) return ''
-    return `tingkat=${prestasi.tingkat}&per_page=4`
-  }, [prestasi?.tingkat])
+    if (!tingkat) return ''
+    return `tingkat=${tingkat}&per_page=4`
+  }, [tingkat])
 
   // Fetch related prestasi
   const {
@@ -90,8 +91,8 @@ export default function PrestasiSiswaDetailPage() {
     let dataArray: PrestasiSiswa[] = []
     if (Array.isArray(relatedResponse)) {
       dataArray = relatedResponse
-    } else if ((relatedResponse as any).data && Array.isArray((relatedResponse as any).data)) {
-      dataArray = (relatedResponse as any).data
+    } else if (Array.isArray((relatedResponse as { data?: unknown }).data)) {
+      dataArray = (relatedResponse as { data: PrestasiSiswa[] }).data
     }
 
     const filtered = dataArray.filter((item) => item.id !== prestasi.slug)

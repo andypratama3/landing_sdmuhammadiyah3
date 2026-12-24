@@ -16,12 +16,15 @@ export async function generateMetadata({ params }: AlumniDetailPageProps): Promi
   const { slug } = await params
   
   try {
-    const response = await serverGetPublic<Alumni>(`/alumni/${slug}`)
-    const alumni = response?.data
+    const response = await serverGetPublic<Alumni>(`/alumni/${encodeURIComponent(slug)}`)
+    // Gagal → data: [] (truthy); hanya objek tunggal yang dianggap alumni
+    const raw = response?.data
+    const alumni = response?.success && raw && !Array.isArray(raw) && typeof raw === 'object' ? raw : null
     
     if (!alumni) {
       return pageMetadata({
         title: 'Alumni Tidak Ditemukan - SD Muhammadiyah 3 Samarinda',
+        noindex: true,
         description: 'Data alumni yang Anda cari tidak ditemukan.',
         path: `/alumni/${slug}`,
       })
@@ -48,6 +51,7 @@ export async function generateMetadata({ params }: AlumniDetailPageProps): Promi
   } catch {
     return pageMetadata({
       title: 'Alumni Tidak Ditemukan - SD Muhammadiyah 3 Samarinda',
+        noindex: true,
       description: 'Data alumni yang Anda cari tidak ditemukan.',
       path: `/alumni/${slug}`,
     })
@@ -61,14 +65,20 @@ interface AlumniResponse {
 
 async function getAlumniBySlug(slug: string): Promise<Alumni | null> {
   try {
-    const response = await serverGetPublic<Alumni>(`/alumni/${slug}`)
+    const response = await serverGetPublic<Alumni>(`/alumni/${encodeURIComponent(slug)}`)
     
     // Handle API response format
     if (response && typeof response === 'object') {
       // Check if it's wrapped response with data property
       if ('success' in response && 'data' in response) {
-        const wrapped = response as unknown as { data: Alumni }
-        return wrapped.data
+        // serverGetPublic mengembalikan data: [] saat gagal → harus ditolak,
+        // array kosong itu truthy dan sebelumnya lolos sebagai alumni.
+        const wrapped = response as unknown as { success: boolean; data: unknown }
+        const data = wrapped.data
+        if (!wrapped.success || !data || Array.isArray(data) || typeof data !== 'object') {
+          return null
+        }
+        return data as Alumni
       }
       // Check if it's direct Alumni object (has all required properties)
       if ('name' in response && 'slug' in response && 'graduation_year' in response && 'class_name' in response) {
@@ -124,7 +134,7 @@ export default async function AlumniDetailPage({ params }: AlumniDetailPageProps
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <div className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center">
-                        <span className="text-2xl font-bold text-white">{alumni.name.charAt(0)}</span>
+                        <span className="text-2xl font-bold text-white">{alumni.name?.charAt(0) ?? ''}</span>
                       </div>
                     </div>
                   )}

@@ -104,34 +104,20 @@ export default function PembayaranPage() {
   }, [pembayaran])
 
 
-  // Auto expand current year - Fixed: Move state init to useMemo to avoid cascading renders
-  useEffect(() => {
-    if (Object.keys(groupedPembayaran).length === 0) return
-
+  // Auto expand tahun & kategori terbaru saat data pertama kali tersedia.
+  // Pola adjust-state-during-render: hanya berjalan sekali per objek data baru.
+  const [defaultsAppliedFor, setDefaultsAppliedFor] = useState<unknown>(null)
+  if (defaultsAppliedFor !== groupedPembayaran && Object.keys(groupedPembayaran).length > 0) {
+    setDefaultsAppliedFor(groupedPembayaran)
     const years = Object.keys(groupedPembayaran).sort().reverse()
-    if (years.length === 0) return
-
     const currentYear = years[0]
-
-    // Only set if not already set (avoid re-renders)
-    setExpandedYears((prev) => {
-      if (prev.length === 0) return [currentYear]
-      return prev
-    })
-
-    // Auto expand first category
-    if (groupedPembayaran[currentYear]) {
-      const categories = Object.keys(groupedPembayaran[currentYear])
-      if (categories.length > 0) {
-        const firstCategory = categories[0]
-        setExpandedCategories((prev) => {
-          const key = `${currentYear}-${firstCategory}`
-          if (prev.length === 0) return [key]
-          return prev
-        })
-      }
+    setExpandedYears((prev) => (prev.length === 0 ? [currentYear] : prev))
+    const categories = Object.keys(groupedPembayaran[currentYear] ?? {})
+    if (categories.length > 0) {
+      const key = `${currentYear}-${categories[0]}`
+      setExpandedCategories((prev) => (prev.length === 0 ? [key] : prev))
     }
-  }, [groupedPembayaran])
+  }
 
   const toggleYear = (year: string) => {
     setExpandedYears(prev =>

@@ -73,7 +73,7 @@ export interface SpmbApiResponse {
     nomor_urut: string;
     order_id: string;
     status_pembayaran: string;
-    [key: string]: any;
+    [key: string]: unknown;
   };
   errors?: {
     [key: string]: string[];

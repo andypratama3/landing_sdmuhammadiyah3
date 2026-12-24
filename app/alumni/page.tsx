@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata-helpers'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Portal Alumni - SD Muhammadiyah 3 Samarinda',
-  description: 'Portal alumni SD Muhammadiyah 3 Samarinda — Jejak prestasi dan kisah sukses lulusan sekolah Islam terbaik di Samarinda. Temukan jaringan alumni dan koneksi profesional.',
+  description: 'Portal alumni SD Muhammadiyah 3 Samarinda - Jejak prestasi dan kisah sukses lulusan sekolah Islam terbaik di Samarinda. Temukan jaringan alumni dan koneksi profesional.',
   path: '/alumni',
   keywords: [
     'alumni SD Muhammadiyah 3 Samarinda',

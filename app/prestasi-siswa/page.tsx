@@ -165,10 +165,13 @@ export default function PrestasiSiswaPage() {
     ]
   }, [])
 
-  // Reset to page 1 when filters change
-  useEffect(() => {
+  // Reset ke halaman 1 saat filter berubah (adjust state during render, tanpa effect)
+  const filterKey = [debouncedSearchQuery, selectedCategory, selectedLevel, selectedYear].join("|")
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey)
+  if (prevFilterKey !== filterKey) {
+    setPrevFilterKey(filterKey)
     setCurrentPage(1)
-  }, [debouncedSearchQuery, selectedCategory, selectedLevel, selectedYear])
+  }
 
   // Auto scroll on page change
   useEffect(() => {
@@ -213,7 +216,7 @@ export default function PrestasiSiswaPage() {
     const pages: (number | string)[] = []
     const maxVisible = 5
     let startPage = Math.max(1, paginationMeta.current_page - 2)
-    let endPage = Math.min(paginationMeta.last_page, startPage + maxVisible - 1)
+    const endPage = Math.min(paginationMeta.last_page, startPage + maxVisible - 1)
 
     if (endPage - startPage < maxVisible - 1) {
       startPage = Math.max(1, endPage - maxVisible + 1)

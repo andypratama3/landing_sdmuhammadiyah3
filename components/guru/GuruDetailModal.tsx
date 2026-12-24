@@ -8,11 +8,14 @@ import { useApi } from "@/hooks/useApi";
 import { useMemo, useEffect, useRef } from "react";
 import type { Guru, Pelajaran } from "@/types";
 
+/** Bentuk respons detail guru yang pernah dipakai backend (dibungkus atau langsung) */
+type GuruDetailPayload = { data?: unknown; guru?: unknown; item?: unknown }
+
 export default function GuruDetailModal({ slug, onClose }: { slug: string, onClose: () => void }) {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
   const { data: guruDetailResponse, loading: detailLoading, error: detailError } = useApi(
-    `/guru/${slug}`,
+    `/guru/${encodeURIComponent(slug)}`,
     { cache: true, cacheTTL: 300000, immediate: true }
   );
 
@@ -21,7 +24,7 @@ export default function GuruDetailModal({ slug, onClose }: { slug: string, onClo
     if (!guruDetailResponse) return null;
     
     // Handle both response formats: { data: Guru } or direct Guru object
-    const data = (guruDetailResponse as any)?.data;
+    const data = (guruDetailResponse as GuruDetailPayload | null)?.data;
     if (data && typeof data === 'object' && !Array.isArray(data)) {
       return data as Guru;
     }
@@ -33,7 +36,8 @@ export default function GuruDetailModal({ slug, onClose }: { slug: string, onClo
     
     // Handle case where response might be wrapped in other properties
     if (typeof guruDetailResponse === 'object' && guruDetailResponse !== null) {
-      const possibleData = (guruDetailResponse as any).guru || (guruDetailResponse as any).item;
+      const payload = guruDetailResponse as GuruDetailPayload;
+      const possibleData = payload.guru || payload.item;
       if (possibleData && typeof possibleData === 'object' && !Array.isArray(possibleData) && 'name' in possibleData) {
         return possibleData as Guru;
       }

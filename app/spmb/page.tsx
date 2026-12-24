@@ -141,7 +141,7 @@ export default function SPMBPage() {
                   Portal <br /> <span className="text-(--color-sun-200)">SPMB 2025/2026</span>
                 </h1>
                 <p className="page-hero-description text-white/95 text-xl font-medium max-w-2xl mb-10 leading-relaxed drop-shadow-sm">
-                  Bergabunglah bersama keluarga besar SD Muhammadiyah 3 Samarinda. Kami berkomitmen membentuk generasi cerdas, kreatif, dan berakhlak mulia.
+                  Bergabunglah bersama keluarga besar SD Muhammadiyah 3 Samarinda. Kami membimbing generasi yang cerdas, kreatif, dan berakhlak mulia.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button asChild className="page-button bg-white text-(--color-forest-450) hover:bg-white/90 rounded-full px-8 h-12 font-black uppercase tracking-widest text-xs shadow-xl">

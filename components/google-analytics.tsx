@@ -3,6 +3,7 @@
 import Script from 'next/script';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { useConsent } from '@/lib/cookie-consent';
 
 interface GoogleAnalyticsProps {
   nonce?: string;
@@ -67,6 +68,9 @@ export default function GoogleAnalytics({ nonce }: GoogleAnalyticsProps) {
   // ID proyek Clarity (publik, tertanam di sumber halaman mana pun).
   // Hardcode agar pasti ikut ter-deploy; env-nya bisa menimpa kapan saja.
   const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zfj6a0234g";
+  // Semua script analytics HANYA aktif setelah pengguna memilih "Terima Semua"
+  const consent = useConsent();
+  if (consent !== "accepted") return null;
 
   return (
     <>
@@ -126,8 +130,7 @@ export default function GoogleAnalytics({ nonce }: GoogleAnalyticsProps) {
       {GA_MEASUREMENT_ID && <PageView />}
 
       {/* Microsoft Clarity — rekaman sesi + heatmap. Dimuat paling akhir dan
-          tanpa cookie banner tambahan; Clarity sudah menangani consent sendiri
-          lewat cookie consent yang ada. */}
+          hanya setelah consent 'accepted' (lihat useConsent di atas). */}
       {CLARITY_ID && (
         <Script
           id="clarity-script"
@@ -152,7 +155,9 @@ export default function GoogleAnalytics({ nonce }: GoogleAnalyticsProps) {
 // GTM NoScript fallback component
 export function GTMNoScript() {
   const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-  
+  const consent = useConsent();
+
+  if (consent !== "accepted") return null;
   if (!isValidGtmId(GTM_ID)) return null;
   
   return (

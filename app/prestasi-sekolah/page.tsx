@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Award, Star, Shield, Calendar, CheckCircle, Search, Loader2, AlertCircle, RefreshCw, Eye, X } from "lucide-react"
+import { Award, Star, Shield, Calendar, CheckCircle, Search, Loader2, AlertCircle, RefreshCw, Eye, X, type LucideIcon } from "lucide-react"
 import { useApi } from "@/hooks/useApi"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -14,6 +14,23 @@ import Link from "next/link"
 import { PrestasiSekolah } from "@/types"
 import { useDebounce } from "@/hooks/useDebounce"
 import PageAnimations from "@/components/PageAnimations"
+
+type CategoryIconKey = 'award' | 'star' | 'shield' | 'check'
+
+const CATEGORY_ICONS: Record<CategoryIconKey, LucideIcon> = {
+  award: Award,
+  star: Star,
+  shield: Shield,
+  check: CheckCircle,
+}
+
+function getCategoryIconKey(categoryName: string): CategoryIconKey {
+  const name = (categoryName ?? '').toLowerCase()
+  if (name.includes('akreditasi')) return 'award'
+  if (name.includes('penghargaan') || name.includes('award')) return 'star'
+  if (name.includes('sertifikat') || name.includes('ramah')) return 'shield'
+  return 'check'
+}
 
 export default function PrestasiSekolahPage() {
   const [searchInput, setSearchInput] = useState("")
@@ -97,19 +114,13 @@ export default function PrestasiSekolahPage() {
     ]
   }, [])
 
-  // Category icons mapping
-  const getCategoryIcon = (categoryName: string) => {
-    const name = (categoryName ?? '').toLowerCase()
-    if (name.includes('akreditasi')) return Award
-    if (name.includes('penghargaan') || name.includes('award')) return Star
-    if (name.includes('sertifikat') || name.includes('ramah')) return Shield
-    return CheckCircle
-  }
-
-  // Reset to page 1 when filters change
-  useEffect(() => {
+  // Reset ke halaman 1 saat filter berubah (adjust state during render, tanpa effect)
+  const filterKey = [debouncedSearchQuery, selectedCategory, selectedYear].join("|")
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey)
+  if (prevFilterKey !== filterKey) {
+    setPrevFilterKey(filterKey)
     setCurrentPage(1)
-  }, [debouncedSearchQuery, selectedCategory, selectedYear])
+  }
 
   // Auto scroll on page change
   useEffect(() => {
@@ -145,7 +156,7 @@ export default function PrestasiSekolahPage() {
     const pages: (number | string)[] = []
     const maxVisible = 5
     let startPage = Math.max(1, paginationMeta.current_page - 2)
-    let endPage = Math.min(paginationMeta.last_page, startPage + maxVisible - 1)
+    const endPage = Math.min(paginationMeta.last_page, startPage + maxVisible - 1)
 
     if (endPage - startPage < maxVisible - 1) {
       startPage = Math.max(1, endPage - maxVisible + 1)
@@ -197,7 +208,7 @@ export default function PrestasiSekolahPage() {
                   Prestasi <br /> <span className="text-(--color-sun-200)">Institusi</span>
                 </h1>
                 <p className="text-white/95 text-lg font-medium max-w-xl mb-10 leading-relaxed drop-shadow-sm">
-                  Pengakuan dan penghargaan atas dedikasi dalam memberikan pendidikan berkualitas bagi generasi masa depan.
+                  Daftar penghargaan yang diraih sekolah di bidang pendidikan.
                 </p>
                 
                 {/* Search Bar Integration */}
@@ -367,7 +378,6 @@ export default function PrestasiSekolahPage() {
                     key={achievement.slug}
                     achievement={achievement}
                     formatDate={formatDate}
-                    getCategoryIcon={getCategoryIcon}
                   />
                 ))}
               </div>
@@ -472,14 +482,12 @@ export default function PrestasiSekolahPage() {
 function PrestasiSekolahCard({
   achievement,
   formatDate,
-  getCategoryIcon
 }: {
   achievement: PrestasiSekolah
   formatDate: (date: string) => string
-  getCategoryIcon: (name: string) => any
 }) {
   const IconComponent = achievement.kategori && achievement.kategori.length > 0
-    ? getCategoryIcon(achievement.kategori[0].name)
+    ? CATEGORY_ICONS[getCategoryIconKey(achievement.kategori[0].name)]
     : Award
 
   return (

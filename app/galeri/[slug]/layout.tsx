@@ -14,7 +14,7 @@ async function fetchGallery(slug: string): Promise<Gallery | null> {
     'https://app.sdmuhammadiyah3smd.com/api/v2'
   try {
     const token = await getSystemAuthToken()
-    const res = await fetch(`${apiUrl}/gallery/${slug}`, {
+    const res = await fetch(`${apiUrl}/gallery/${encodeURIComponent(slug)}`, {
       headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       next: { revalidate: 3600 },
     })
@@ -29,7 +29,7 @@ async function fetchGallery(slug: string): Promise<Gallery | null> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const gallery = await fetchGallery(slug)
-  if (!gallery?.name) return { title: 'Galeri Tidak Ditemukan' }
+  if (!gallery?.name) return { title: 'Galeri Tidak Ditemukan', robots: { index: false, follow: false } }
   return generateGalleryMetadata(gallery)
 }
 

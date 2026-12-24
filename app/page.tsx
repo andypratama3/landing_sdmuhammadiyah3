@@ -7,7 +7,6 @@ import { StoryAbout } from "@/components/landing/playful/story-about"
 import { LearningCards } from "@/components/landing/playful/learning-cards"
 import { StepsSection } from "@/components/landing/playful/steps-section"
 import { TrustCards } from "@/components/landing/playful/trust-cards"
-import { TestimonialCards } from "@/components/landing/playful/testimonial-cards"
 import { FaqAccordion } from "@/components/landing/playful/faq-accordion"
 import { CtaPlayful } from "@/components/landing/playful/cta-playful"
 import { getCachedData } from "@/lib/redis-cache"
@@ -35,7 +34,7 @@ import { pageMetadata } from "@/lib/metadata-helpers"
 export const metadata: Metadata = pageMetadata({
   title: "SD Terbaik di Samarinda | SD Muhammadiyah 3 Samarinda",
   description:
-    "SD Islam terbaik di Samarinda Seberang — akreditasi A, program tahfidz, dan prestasi siswa. Sekolah kreatif di Jl. Dato Iba. Daftar SPMB sekarang.",
+    "SD Islam terbaik di Samarinda Seberang - akreditasi A, program tahfidz, dan prestasi siswa. Sekolah kreatif di Jl. Dato Iba. Daftar SPMB sekarang.",
   path: "/",
   keywords: ["sd terbaik di samarinda", "sd islam terbaik di samarinda", "sd samarinda", "sd di samarinda", "sd swasta samarinda", "sekolah penggerak", "tahfidz samarinda"],
 })
@@ -82,7 +81,6 @@ export default async function Home() {
       <KepalaSekolahSection />
       <AccreditationSection />
       <TrustCards />
-      <TestimonialCards />
       <AboutPreviewSection data={countRes ?? undefined} />
       <GallerySection galleries={galleryRes ?? []} />
       <QuickLinksSection fasilitas={fasilitasRes ?? []} prestasiSekolah={prestasiSekolahRes ?? []} />

@@ -6,7 +6,7 @@ export const sdTerbaikArticle: SeoArticle = {
     'SD Muhammadiyah 3 Samarinda: Pilihan SD Terbaik di Samarinda dengan Kurikulum Kreatif Islam',
   metaTitle: 'SD Terbaik di Samarinda | SD Muhammadiyah 3',
   description:
-    'Mengapa SD Muhammadiyah 3 jadi SD terbaik di Samarinda? Kurikulum kreatif Islam, prestasi juara, guru profesional, fasilitas modern — pilihan tepat orang tua Samarinda.',
+    'Mengapa SD Muhammadiyah 3 jadi SD terbaik di Samarinda? Kurikulum kreatif Islam, prestasi juara, guru profesional, fasilitas modern - pilihan tepat orang tua Samarinda.',
   keywords: [
     'sd terbaik di samarinda',
     'sd swasta terbaik di samarinda',
@@ -24,8 +24,8 @@ export const sdTerbaikArticle: SeoArticle = {
       heading: 'Apa yang Membuat SD Muhammadiyah 3 Jadi Pilihan Terbaik?',
       level: 2,
       paragraphs: [
-        'Ketika orang tua mencari "SD terbaik di Samarinda", yang mereka cari bukan sekadar ranking atau gedung megah — melainkan sekolah yang benar-benar membentuk karakter, prestasi, dan kebahagiaan belajar anak. SD Muhammadiyah 3 Samarinda telah membuktikan komitmen ini selama puluhan tahun sebagai sekolah swasta Muhammadiyah unggulan di Samarinda Seberang.',
-        'Dengan akreditasi Unggul (A) dan status Sekolah Penggerak, sekolah kami mengintegrasikan nilai-nilai Islam, kurikulum nasional, dan inovasi pembelajaran yang disebut Sekolah Kreatif. Hasilnya: siswa yang tidak hanya unggul dalam ujian, tetapi juga aktif di lomba panahan, taekwondo, tahfidz, dan berbagai kompetisi akademik.',
+        'Ketika orang tua mencari "SD terbaik di Samarinda", yang mereka cari adalah sekolah yang membentuk karakter, prestasi, dan kebahagiaan belajar anak, bukan sekadar ranking atau gedung megah. SD Muhammadiyah 3 Samarinda telah membuktikan komitmen ini selama puluhan tahun sebagai sekolah swasta Muhammadiyah unggulan di Samarinda Seberang.',
+        'Dengan akreditasi Unggul (A) dan status Sekolah Penggerak, sekolah kami mengintegrasikan nilai-nilai Islam, kurikulum nasional, dan inovasi pembelajaran yang disebut Sekolah Kreatif. Hasilnya, siswa tidak hanya unggul dalam ujian, tetapi juga aktif di lomba panahan, taekwondo, tahfidz, dan berbagai kompetisi akademik.',
         'Lebih dari 400 keluarga telah mempercayakan pendidikan putra-putri mereka di sini. Angka ini mencerminkan kepercayaan yang dibangun melalui transparansi, komunikasi aktif dengan orang tua, dan prestasi siswa yang konsisten di tingkat kota hingga provinsi.',
       ],
     },
@@ -54,8 +54,8 @@ export const sdTerbaikArticle: SeoArticle = {
       heading: 'Tenaga Pengajar Berpengalaman',
       level: 2,
       paragraphs: [
-        'Guru adalah jantung pendidikan. Di SD Muhammadiyah 3 Samarinda, tim pengajar terdiri dari pendidik berpengalaman, berdedikasi, dan terus mengembangkan kompetensi melalui pelatihan berkala. Mereka tidak hanya mengajar mata pelajaran, tetapi juga menjadi teladan akhlak bagi siswa.',
-        'Dengan rasio guru dan siswa yang proporsional, setiap anak mendapat perhatian yang cukup. Guru mata pelajaran dan guru pembina ekstrakurikuler bekerja sama menciptakan lingkungan belajar yang holistik.',
+        'Guru adalah jantung pendidikan. Di SD Muhammadiyah 3 Samarinda, tim pengajar terdiri dari pendidik berpengalaman yang terus mengembangkan kompetensi melalui pelatihan berkala. Mereka mengajar mata pelajaran sekaligus menjadi teladan akhlak bagi siswa.',
+        'Dengan rasio guru dan siswa yang proporsional, setiap anak mendapat perhatian yang cukup. Guru mata pelajaran dan guru pembina ekstrakurikuler bekerja sama menciptakan lingkungan belajar yang saling mendukung.',
         'Kenali lebih dekat para guru kami di halaman tenaga pendidik.',
       ],
     },
@@ -66,16 +66,6 @@ export const sdTerbaikArticle: SeoArticle = {
       paragraphs: [
         'Fasilitas sekolah mendukung proses belajar mengajar yang optimal: ruang kelas representatif, perpustakaan, area olahraga, ruang tahfidz, dan infrastruktur ICT untuk pembelajaran abad 21. Lingkungan sekolah yang bersih, hijau, dan aman memberi rasa nyaman bagi siswa maupun orang tua.',
         'Investasi berkelanjutan pada sarana prasarana mencerminkan komitmen sekolah untuk memberikan pengalaman belajar setara SD swasta terbaik di Samarinda.',
-      ],
-    },
-    {
-      id: 'testimoni',
-      heading: 'Testimoni Orang Tua',
-      level: 2,
-      paragraphs: [
-        '"Anak saya jadi lebih percaya diri dan rajin menghafal Al-Qur\'an sejak bersekolah di SD Muhammadiyah 3. Guru-gurunya perhatian dan komunikasinya dengan orang tua sangat baik." — Ibu Rina, orang tua siswa Kelas 3.',
-        '"Kami pilih sekolah ini karena prestasi olahraga dan akhlak anak. Alhamdulillah anak kami juara panahan tingkat kota." — Bapak Ahmad, orang tua siswa Kelas 5.',
-        '"SD swasta terbaik menurut kami — biaya terjangkau, lokasi dekat, dan programnya lengkap." — Ibu Siti, orang tua siswa Kelas 1.',
       ],
     },
     {
@@ -101,7 +91,7 @@ export const sdTerbaikArticle: SeoArticle = {
       heading: 'Kesimpulan + Daftar Sekarang',
       level: 2,
       paragraphs: [
-        'SD Muhammadiyah 3 Samarinda adalah jawaban bagi orang tua yang menginginkan pendidikan dasar berkualitas — Islami, kreatif, dan berprestasi. Jadikan sekolah ini pilihan utama untuk masa depan buah hati Anda.',
+        'SD Muhammadiyah 3 Samarinda adalah jawaban bagi orang tua yang menginginkan pendidikan dasar berkualitas - Islami, kreatif, dan berprestasi. Jadikan sekolah ini pilihan utama untuk masa depan buah hati Anda.',
         'Pendaftaran SPMB 2025/2026 sedang berlangsung. Daftar sekarang melalui halaman SPMB atau hubungi kami via WhatsApp untuk konsultasi gratis.',
       ],
     },

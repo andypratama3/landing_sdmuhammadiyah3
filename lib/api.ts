@@ -2,6 +2,7 @@
 import { CacheManager } from './cache'
 import type { ApiResponse, RequestOptions } from '@/types'
 import { getDummyData, logDummyDataUsage, shouldUseDummyData } from './dummy-data'
+import { API_BASE_URL, LOCAL_API_HOSTS } from './api-config'
 
 /**
  * Token Ready State Manager
@@ -63,32 +64,29 @@ class TokenReadyManager {
 }
 
 export class ApiClient {
-  private static baseURL = process.env.NEXT_PUBLIC_API_URL
   private static maxRetries = 2
   private static retryDelay = 1000
   private static isInitializing = false
   
   private static readonly DEBUG = process.env.NODE_ENV === 'development'
 
-  private static getBaseUrl(): string {
-    const defaultUrl = this.baseURL || 'http://localhost:8000/api/v2'
-    if (typeof window !== 'undefined') {
-      if (defaultUrl.includes('localhost:8000') || defaultUrl.includes('127.0.0.1:8000')) {
-        return '/api-proxy'
-      }
+  static getBaseUrl(): string {
+    // Di browser, backend lokal diakses lewat rewrite /api-proxy (menghindari CORS)
+    if (typeof window !== 'undefined' && LOCAL_API_HOSTS.some((host) => API_BASE_URL.includes(host))) {
+      return '/api-proxy'
     }
-    return defaultUrl
+    return API_BASE_URL
   }
 
-  private static log(...args: any[]): void {
+  private static log(...args: unknown[]): void {
     if (this.DEBUG) console.log('[API]', ...args)
   }
 
-  private static warn(...args: any[]): void {
+  private static warn(...args: unknown[]): void {
     if (this.DEBUG) console.warn('[API-WARN]', ...args)
   }
 
-  private static error(...args: any[]): void {
+  private static error(...args: unknown[]): void {
     if (this.DEBUG) console.error('[API-ERROR]', ...args)
   }
 
@@ -166,7 +164,7 @@ export class ApiClient {
   /**
    * Generate cache key
    */
-  private static generateCacheKey(endpoint: string, fetchOptions: any): string {
+  private static generateCacheKey(endpoint: string, fetchOptions: { method?: string }): string {
     const method = fetchOptions.method || 'GET'
     return `api_${method}_${endpoint}`
   }
@@ -212,7 +210,7 @@ export class ApiClient {
       await this.initialize()
     }
 
-    let lastError: any = null
+    let lastError: unknown = null
 
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
@@ -257,7 +255,7 @@ export class ApiClient {
           result = {
             success: response.ok,
             message: response.ok ? 'Success' : text,
-            data: (response.ok ? text : null) as any,
+            data: (response.ok ? text : null) as unknown as T,
           }
         }
 
@@ -273,10 +271,12 @@ export class ApiClient {
 
         return result
 
-      } catch (error: any) {
+      } catch (error: unknown) {
         lastError = error
+        const errName = error instanceof Error ? error.name : undefined
+        const errMessage = error instanceof Error ? error.message : String(error)
 
-        if (error.name === 'AbortError') {
+        if (errName === 'AbortError') {
           return {
             success: false,
             message: 'Request timeout',
@@ -284,7 +284,7 @@ export class ApiClient {
           }
         }
 
-        this.log(`❌ Error (attempt ${attempt + 1}): ${error.message}`)
+        this.log(`❌ Error (attempt ${attempt + 1}): ${errMessage}`)
 
         // Retry dengan exponential backoff
         if (attempt < this.maxRetries) {
@@ -304,13 +304,13 @@ export class ApiClient {
           ...staleCache,
           _fromCache: true,
           _stale: true,
-        } as any
+        }
       }
     }
 
     return {
       success: false,
-      message: lastError?.message || 'Network error',
+      message: lastError instanceof Error ? lastError.message : 'Network error',
       errors: lastError,
     }
   }
@@ -319,7 +319,7 @@ export class ApiClient {
     return this.request<T>(endpoint, { ...options, method: 'GET' })
   }
 
-  static post<T>(endpoint: string, data?: any, options?: RequestOptions) {
+  static post<T>(endpoint: string, data?: unknown, options?: RequestOptions) {
     return this.request<T>(endpoint, {
       ...options,
       method: 'POST',
@@ -327,7 +327,7 @@ export class ApiClient {
     })
   }
 
-  static put<T>(endpoint: string, data?: any, options?: RequestOptions) {
+  static put<T>(endpoint: string, data?: unknown, options?: RequestOptions) {
     return this.request<T>(endpoint, {
       ...options,
       method: 'PUT',

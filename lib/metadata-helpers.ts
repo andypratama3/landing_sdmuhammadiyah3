@@ -39,6 +39,7 @@ export function pageMetadata({
   keywords = [],
   ogImage,
   type = 'website',
+  noindex = false,
 }: {
   title: string
   description: string
@@ -46,6 +47,7 @@ export function pageMetadata({
   keywords?: string[]
   ogImage?: string
   type?: 'website' | 'article'
+  noindex?: boolean
 }): Metadata {
   const url = `${BASE_URL}${path}`
   const image = ogImage || `${BASE_URL}/SD3_logo1.png`
@@ -58,6 +60,7 @@ export function pageMetadata({
     description: clip(description, 158),
     keywords: [...SEO_KEYWORDS, ...keywords],
     alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type,
       locale: 'id_ID',

@@ -34,7 +34,7 @@ export function HeroPlayful() {
 
       <div className="container relative z-10 mx-auto flex flex-1 flex-col items-center justify-center gap-3 px-4 py-10 text-center sm:gap-5 sm:py-24 [@media(max-height:560px)]:gap-2 [@media(max-height:560px)]:py-6">
         <p className="tpl-sticker-sm rounded-full bg-(--tpl-paper) px-4 py-1.5 font-quicksand text-xs font-bold uppercase tracking-[0.18em] text-(--tpl-green-text) sm:text-sm">
-          SEKOLAH KREATIF ISLAM · SAMARINDA SEBERANG
+          SEKOLAH KREATIF ISLAM | SAMARINDA SEBERANG
         </p>
 
         <h1 id="hero-heading" className="font-baloo2 uppercase text-(--tpl-green)">
@@ -76,7 +76,7 @@ export function HeroPlayful() {
         </h1>
 
         <p className="max-w-[46ch] rounded-[24px] bg-(--tpl-cream)/85 px-5 py-3 font-quicksand text-sm font-medium text-(--tpl-ink) sm:py-4 sm:text-lg text-pretty">
-          SD Muhammadiyah 3 Samarinda — SD Islam berakreditasi Unggul (A) di Samarinda Seberang,
+          SD Muhammadiyah 3 Samarinda - SD Islam berakreditasi Unggul (A) di Samarinda Seberang,
           tempat tahfidz, adab, dan edutainment berjalan bersama.
         </p>
 

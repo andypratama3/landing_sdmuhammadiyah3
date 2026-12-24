@@ -6,7 +6,7 @@ import { StudentRapotDetail } from './StudentRapotDetail';
 interface ClassSectionProps {
   kelas: string;
   students: SiswaResponse[];
-  expandedStudents: Set<any>;
+  expandedStudents: Set<string>;
   onToggleStudent: (studentId: string) => void;
   onDownload: (
     siswaName: string,

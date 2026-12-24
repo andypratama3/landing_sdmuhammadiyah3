@@ -142,12 +142,12 @@ async function fetchVerification(
     }
 
     return {
-      status:  (json.data as any)?.status  ?? "not_found",
+      status:  (json.data as { status?: Signature["status"] } | undefined)?.status ?? "not_found",
       message: json.message                ?? "Terjadi kesalahan.",
-      data:    (json.data as any)?.data    ?? null,
+      data:    (json.data as { data?: Signature["data"] } | undefined)?.data ?? null,
     }
-  } catch (err: any) {
-    if (err?.name === "AbortError") throw err
+  } catch (err: unknown) {
+    if ((err as { name?: string } | null)?.name === "AbortError") throw err
     return {
       status: "not_found",
       message: "Terjadi kesalahan pada server. Silakan coba lagi.",
@@ -252,16 +252,18 @@ export default function VerifyResultPage({
       const data = await fetchVerification(code, controller.signal)
       setResult(data)
       setMode("result")
-    } catch (err: any) {
-      if (err?.name === "AbortError") return
+    } catch (err: unknown) {
+      if ((err as { name?: string } | null)?.name === "AbortError") return
       setMode("network_error")
     }
 
     return () => controller.abort()
   }, [code])
 
-  // ✅ Auto-fetch saat halaman dibuka (QR scan / direct URL)
+  // Auto-fetch saat halaman dibuka (QR scan / direct URL).
+  // Fetch-on-mount: setState di effect memang disengaja (sinkronisasi dengan API).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (code) runVerify()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code])
@@ -351,7 +353,7 @@ export default function VerifyResultPage({
                         </div>
                       </div>
                       <p className="text-[10px] font-bold tracking-widest uppercase text-primary mt-1">
-                        Terverifikasi · SD Muhammadiyah 3 Samarinda
+                        Terverifikasi | SD Muhammadiyah 3 Samarinda
                       </p>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight leading-none mb-2">
@@ -545,7 +547,7 @@ export default function VerifyResultPage({
                 {code}
               </div>
               <p className="mt-3 text-[10px] text-muted-foreground text-center font-bold tracking-wider uppercase">
-                © {new Date().getFullYear()} SD Muhammadiyah 3 Samarinda · Blockchain Protected
+                © {new Date().getFullYear()} SD Muhammadiyah 3 Samarinda | Blockchain Protected
               </p>
             </div>
 

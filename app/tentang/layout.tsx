@@ -4,9 +4,9 @@ import { BreadcrumbJsonLd } from '@/components/JsonLd'
 import { BASE_URL } from '@/lib/school-info'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Tentang Kami — Visi Misi SD Muhammadiyah 3 Samarinda',
+  title: 'Tentang Kami - Visi Misi SD Muhammadiyah 3 Samarinda',
   description:
-    'Visi, misi, dan kepengurusan SD Muhammadiyah 3 Samarinda — sekolah kreatif Islam terbaik di Samarinda Seberang dengan akreditasi Unggul.',
+    'Visi, misi, dan kepengurusan SD Muhammadiyah 3 Samarinda - sekolah kreatif Islam terbaik di Samarinda Seberang dengan akreditasi Unggul.',
   path: '/tentang',
   keywords: ['visi misi', 'kepengurusan sekolah', 'tentang sekolah'],
 })

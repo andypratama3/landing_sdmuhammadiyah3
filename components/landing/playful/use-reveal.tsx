@@ -34,6 +34,8 @@ export function useReveal<T extends HTMLElement>(threshold = 0.2): Reveal<T> {
 
     // Masih di luar viewport: aman disembunyikan (belum terlihat pengguna),
     // lalu ditampilkan saat IntersectionObserver menyala.
+    // Keputusan bergantung pada pengukuran DOM (getBoundingClientRect), jadi harus di effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRevealed(false)
 
     const observer = new IntersectionObserver(

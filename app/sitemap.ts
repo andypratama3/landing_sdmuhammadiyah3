@@ -28,6 +28,12 @@ type Alumni = {
   updated_at: string
 }
 
+/** Bentuk minimal item dari endpoint /list/* (slug boleh kosong dari backend) */
+type SitemapSource = {
+  slug?: string | null
+  updated_at?: string | null
+}
+
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://sdmuhammadiyah3smd.com'
 
@@ -41,12 +47,12 @@ function safeParseDate(dateString: string | null | undefined): Date {
 // ================= FETCH BERITA =================
 async function getAllBerita(): Promise<Berita[]> {
   try {
-    const result = await serverGetPublic<any>('/list/berita')
+    const result = await serverGetPublic<SitemapSource[]>('/list/berita')
 
     if (result?.success && Array.isArray(result.data)) {
       return result.data
-        .filter((item: any) => item?.slug) // Filter out items without slug
-        .map((item: any) => ({
+        .filter((item): item is SitemapSource & { slug: string } => Boolean(item?.slug)) // Filter out items without slug
+        .map((item: SitemapSource & { slug: string }) => ({
           slug: item.slug,
           updated_at: item.updated_at ?? new Date().toISOString(),
         }))
@@ -61,12 +67,12 @@ async function getAllBerita(): Promise<Berita[]> {
 // ================= FETCH GALLERY =================
 async function getAllGallery(): Promise<Gallery[]> {
   try {
-    const result = await serverGetPublic<any>('/list/gallery')
+    const result = await serverGetPublic<SitemapSource[]>('/list/gallery')
 
     if (result?.success && Array.isArray(result.data)) {
       return result.data
-        .filter((item: any) => item?.slug)
-        .map((item: any) => ({
+        .filter((item): item is SitemapSource & { slug: string } => Boolean(item?.slug))
+        .map((item: SitemapSource & { slug: string }) => ({
           slug: item.slug,
           updated_at: item.updated_at ?? new Date().toISOString(),
         }))
@@ -81,12 +87,12 @@ async function getAllGallery(): Promise<Gallery[]> {
 // ================= FETCH PRESTASI SISWA =================
 async function getAllPrestasiSiswa(): Promise<PrestasiSiswa[]> {
   try {
-    const result = await serverGetPublic<any>('/list/prestasi-siswa')
+    const result = await serverGetPublic<SitemapSource[]>('/list/prestasi-siswa')
 
     if (result?.success && Array.isArray(result.data)) {
       return result.data
-        .filter((item: any) => item?.slug)
-        .map((item: any) => ({
+        .filter((item): item is SitemapSource & { slug: string } => Boolean(item?.slug))
+        .map((item: SitemapSource & { slug: string }) => ({
           slug: item.slug,
           updated_at: item.updated_at ?? new Date().toISOString(),
         }))
@@ -101,12 +107,12 @@ async function getAllPrestasiSiswa(): Promise<PrestasiSiswa[]> {
 // ================= FETCH PRESTASI SEKOLAH =================
 async function getAllPrestasiSekolah(): Promise<PrestasiSekolah[]> {
   try {
-    const result = await serverGetPublic<any>('/list/prestasi-sekolah')
+    const result = await serverGetPublic<SitemapSource[]>('/list/prestasi-sekolah')
 
     if (result?.success && Array.isArray(result.data)) {
       return result.data
-        .filter((item: any) => item?.slug)
-        .map((item: any) => ({
+        .filter((item): item is SitemapSource & { slug: string } => Boolean(item?.slug))
+        .map((item: SitemapSource & { slug: string }) => ({
           slug: item.slug,
           updated_at: item.updated_at ?? new Date().toISOString(),
         }))
@@ -121,12 +127,12 @@ async function getAllPrestasiSekolah(): Promise<PrestasiSekolah[]> {
 // ================= FETCH ALUMNI =================
 async function getAllAlumni(): Promise<Alumni[]> {
   try {
-    const result = await serverGetPublic<any>('/list/alumni')
+    const result = await serverGetPublic<SitemapSource[]>('/list/alumni')
 
     if (result?.success && Array.isArray(result.data)) {
       return result.data
-        .filter((item: any) => item?.slug)
-        .map((item: any) => ({
+        .filter((item): item is SitemapSource & { slug: string } => Boolean(item?.slug))
+        .map((item: SitemapSource & { slug: string }) => ({
           slug: item.slug,
           updated_at: item.updated_at ?? new Date().toISOString(),
         }))

@@ -118,7 +118,7 @@ const nextConfig = {
 
       // Cache images and fonts
       {
-        source: '/(.*)\.(jpg|jpeg|png|gif|ico|svg|webp|avif|woff|woff2)$',
+        source: '/(.*)\\.(jpg|jpeg|png|gif|ico|svg|webp|avif|woff|woff2)$',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=2592000' }
         ]
@@ -148,10 +148,8 @@ const nextConfig = {
             key: 'Strict-Transport-Security',
             value: 'max-age=31536000; includeSubDomains; preload'
           },
-          {
-            key: 'Permissions-Policy',
-            value: 'geolocation=(self), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()'
-          },
+          // Permissions-Policy sengaja TIDAK di sini — diset di proxy.ts.
+          // Dua sumber dengan nilai berbeda menghasilkan header ganda.
           // Isolasi origin (temuan Lighthouse Praktik Terbaik: COOP)
           // Aman dengan iframe youtube-nocookie & GTM/GA.
           {

@@ -81,12 +81,12 @@ export class CacheManager {
         try {
           const item = localStorage.getItem(key);
           if (item) {
-            const cached: CacheItem<any> = JSON.parse(item);
+            const cached: CacheItem<unknown> = JSON.parse(item);
             if (Date.now() > cached.expiresAt) {
               localStorage.removeItem(key);
             }
           }
-        } catch (error) {
+        } catch {
           // Hapus jika corrupt
           localStorage.removeItem(key);
         }

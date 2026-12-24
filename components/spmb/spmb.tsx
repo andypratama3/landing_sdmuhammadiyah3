@@ -32,7 +32,7 @@ export function SpmbPage() {
   const [errors, setErrors] = useState<SpmbFormErrors>({});
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
 
-  const { mutate, loading, error: apiError } = useMutation<any, FormData>('/spmb/store', 'POST');
+  const { mutate, loading, error: apiError } = useMutation<unknown, FormData>('/spmb/store', 'POST');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value, name } = e.target;
@@ -197,7 +197,7 @@ export function SpmbPage() {
         submitData.append('kartu_keluarga', files.kartu_keluarga);
       }
 
-      const result = await mutate(submitData as any);
+      const result = await mutate(submitData);
 
       if (result.success) {
         setShowSuccess(true);

@@ -99,7 +99,7 @@ export default function ProfilPage() {
                   Sekolah Dasar <br /> <span className="text-(--color-sun-200)">Muhammadiyah 3</span>
                 </h1>
                 <p className="page-hero-description text-white/95 text-base sm:text-lg md:text-xl font-medium max-w-2xl mb-6 sm:mb-8 md:mb-10 leading-relaxed drop-shadow-sm">
-                  Mengenal lebih dalam identitas, visi-misi, dan semangat kami dalam mencerdaskan generasi bangsa melalui pendidikan yang kreatif dan inovatif.
+                  Mengenal identitas, visi-misi, dan cara kami mendidik generasi bangsa melalui pembelajaran yang kreatif.
                 </p>
                 <div className="flex flex-wrap gap-3 sm:gap-4">
                   <Button asChild className="page-button bg-white text-(--color-forest-450) hover:bg-white/90 rounded-full px-6 sm:px-8 h-10 sm:h-12 font-black uppercase tracking-widest text-[10px] sm:text-xs shadow-xl">
@@ -192,24 +192,23 @@ export default function ProfilPage() {
               <div className="lg:col-span-3 space-y-4 sm:space-y-6">
                 <div className="p-4 sm:p-6 bg-(--color-forest-450)/10 dark:bg-(--color-forest-450)/10 rounded-2xl sm:rounded-3xl border border-(--color-forest-450)/10 dark:border-(--color-forest-450)/20">
                   <p className="text-base sm:text-lg md:text-xl font-bold italic text-(--color-forest-800) dark:text-(--color-forest-300) leading-relaxed">
-                    "Assalamu'alaikum Warahmatullahi Wabarakatuh,"
+                    &quot;Assalamu&apos;alaikum Warahmatullahi Wabarakatuh,&quot;
                   </p>
                 </div>
                 <div className="space-y-4 sm:space-y-6 text-base sm:text-lg font-medium text-gray-700 dark:text-gray-300 leading-relaxed">
                   <p>
                     Puji syukur kehadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. SD Muhammadiyah 3
-                    Samarinda berkomitmen untuk memberikan pendidikan terbaik bagi putra-putri Anda. Kami tidak hanya
-                    fokus pada pencapaian akademik, tetapi juga pembentukan karakter Islami yang kuat, kreativitas, dan
+                    Samarinda memberikan pendidikan bagi putra-putri Anda. Kami memperhatikan pencapaian akademik sekaligus pembentukan karakter Islami, kreativitas, dan
                     keterampilan abad 21.
                   </p>
                   <p>
-                    Melalui metode pembelajaran yang inovatif berbasis edutainment dan didukung oleh tenaga pengajar
+                    Melalui metode pembelajaran berbasis edutainment dan didukung oleh tenaga pengajar
                     profesional, kami yakin dapat menghasilkan generasi yang cerdas, berakhlak mulia, dan siap menghadapi
                     masa depan dengan penuh percaya diri.
                   </p>
                   <div className="pt-4 sm:pt-6 border-t border-gray-100 dark:border-gray-800">
                     <p className="font-bold text-(--color-forest-450) dark:text-(--color-forest-400)">
-                      Wassalamu'alaikum Warahmatullahi Wabarakatuh
+                      Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh
                     </p>
                   </div>
                 </div>

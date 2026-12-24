@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata-helpers'
 export const metadata: Metadata = pageMetadata({
   title: 'Kalender Akademik | SD Muhammadiyah 3 Samarinda',
   description:
-    'Jadwal akademik SD Muhammadiyah 3 Samarinda — ujian, libur, kegiatan, dan deadline dalam satu kalender yang selalu terupdate.',
+    'Jadwal akademik SD Muhammadiyah 3 Samarinda - ujian, libur, kegiatan, dan deadline dalam satu kalender yang selalu terupdate.',
   path: '/kalender-akademik',
   keywords: ['kalender akademik sd', 'jadwal ujian sd', 'jadwal libur sekolah', 'kalender sekolah samarinda'],
 })

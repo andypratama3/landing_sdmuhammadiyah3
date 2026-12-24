@@ -4,6 +4,7 @@ import { TikTok } from "@/components/icons/tiktok-icon"
 import Image from 'next/image'
 import { VisitorStatsClient } from "./visitor-stats-client";
 import { SCHOOL } from "@/lib/school-info"
+import CookieSettingsButton from "@/components/cookie-settings-button"
 
 export default function Footer() {
   const navLinks = [
@@ -72,7 +73,7 @@ export default function Footer() {
                 </div>
               </Link>
               <p className="text-base leading-relaxed font-medium dark:text-gray-400 text-gray-600 font-quicksand">
-                Membentuk generasi kreatif, berakhlak mulia, dan berprestasi melalui pendidikan inovatif berbasis karakter Islami.
+                Membentuk generasi kreatif, berakhlak mulia, dan berprestasi melalui pendidikan berbasis karakter Islami.
               </p>
             </div>
 
@@ -177,6 +178,7 @@ export default function Footer() {
             <Link href="/data-deletion" className="transition-colors dark:hover:text-white hover:text-gray-900">
               Data Deletion
             </Link>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>

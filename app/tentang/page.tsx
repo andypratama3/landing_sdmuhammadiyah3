@@ -60,7 +60,7 @@ export default async function TentangPage({ searchParams }: TentangPageProps) {
       icon: BookOpen,
       title: "Metode Pembelajaran Kreatif",
       description:
-        "Pendekatan pembelajaran yang menyenangkan dan inovatif sesuai perkembangan anak dengan metode edutainment",
+        "Pendekatan pembelajaran yang menyenangkan dan sesuai perkembangan anak dengan metode edutainment",
     },
     {
       icon: Users,
@@ -116,7 +116,7 @@ export default async function TentangPage({ searchParams }: TentangPageProps) {
                   Sekolah Kreatif <br /> <span className="text-(--color-sun-200)">Muhammadiyah 3</span>
                 </h1>
                 <p className="page-hero-description text-white/95 text-xl font-medium max-w-2xl mb-10 leading-relaxed drop-shadow-sm">
-                  Mewujudkan generasi kreatif, inovatif, dan berakhlak mulia melalui sistem pendidikan yang menyenangkan dan berorientasi masa depan.
+                  Membentuk generasi kreatif dan berakhlak mulia melalui pendidikan yang menyenangkan.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button asChild className="page-button bg-(--color-sun-500) text-gray-900 hover:bg-(--color-sun-400) rounded-full px-8 h-12 font-black uppercase tracking-widest text-xs shadow-xl">

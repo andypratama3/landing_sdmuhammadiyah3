@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/metadata-helpers'
 export const metadata: Metadata = pageMetadata({
   title: 'Berita & Pengumuman SD Muhammadiyah 3 Samarinda',
   description:
-    'Berita terbaru, pengumuman SPMB, dan informasi kegiatan SD Muhammadiyah 3 Samarinda — sekolah kreatif Islam terbaik di Samarinda Seberang.',
+    'Berita terbaru, pengumuman SPMB, dan informasi kegiatan SD Muhammadiyah 3 Samarinda - sekolah kreatif Islam terbaik di Samarinda Seberang.',
   path: '/berita',
   keywords: ['berita sekolah', 'pengumuman spmb', 'info pendaftaran'],
 })

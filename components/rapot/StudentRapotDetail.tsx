@@ -115,7 +115,7 @@ export const StudentRapotDetail = ({
                     {rapot.periode && <p>Periode: {rapot.periode}</p>}
                     {rapot.catatan && (
                       <p className="mt-1 text-xs italic text-gray-500 dark:text-gray-500">
-                        "{rapot.catatan}"
+                        &quot;{rapot.catatan}&quot;
                       </p>
                     )}
                     {rapot.file_size && (

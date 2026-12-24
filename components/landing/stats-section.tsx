@@ -11,7 +11,7 @@ interface StatsSectionProps {
 }
 
 const formatCount = (num?: number) =>
-  num !== undefined ? `${num.toLocaleString("id-ID")}+` : "—"
+  num !== undefined ? `${num.toLocaleString("id-ID")}+` : "-"
 
 export function StatsSection({ data }: StatsSectionProps) {
   const stats = [

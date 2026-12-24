@@ -5,7 +5,7 @@ export const spmbArticle: SeoArticle = {
   title: 'SPMB SD Muhammadiyah 3 Samarinda 2025/2026: Syarat, Jadwal, dan Cara Daftar',
   metaTitle: 'SPMB 2025/2026 | SD Muhammadiyah 3 Samarinda',
   description:
-    'Panduan lengkap SPMB SD Samarinda di SD Muhammadiyah 3 — syarat pendaftaran, jadwal gelombang 2025/2026, biaya, dan cara daftar online untuk calon siswa baru.',
+    'Panduan lengkap SPMB SD Samarinda di SD Muhammadiyah 3 - syarat pendaftaran, jadwal gelombang 2025/2026, biaya, dan cara daftar online untuk calon siswa baru.',
   keywords: [
     'spmb sd samarinda',
     'pendaftaran sd muhammadiyah',
@@ -51,7 +51,7 @@ export const spmbArticle: SeoArticle = {
       level: 2,
       paragraphs: [
         'Bagi orang tua di Samarinda yang sedang mencari informasi tentang SPMB SD Samarinda, SD Muhammadiyah 3 Samarinda hadir sebagai pilihan sekolah swasta yang menggabungkan pendidikan Islam, kurikulum kreatif, dan track record prestasi siswa yang konsisten. Sekolah kami telah berdiri sejak 1985 dan meraih akreditasi Unggul (A), menjadikannya salah satu SD Islam terpercaya di Samarinda Seberang.',
-        'Dengan lebih dari 400 siswa aktif dan puluhan guru profesional, lingkungan belajar di SD Muhammadiyah 3 dirancang agar anak tidak hanya pintar secara akademik, tetapi juga berakhlak mulia, mandiri, dan berprestasi di berbagai bidang — mulai dari panahan, taekwondo, hingga lomba akademik tingkat kota dan provinsi.',
+        'Dengan lebih dari 400 siswa aktif dan puluhan guru profesional, lingkungan belajar di SD Muhammadiyah 3 dirancang agar anak tumbuh pintar secara akademik sekaligus berakhlak mulia, mandiri, dan berprestasi di berbagai bidang - mulai dari panahan, taekwondo, hingga lomba akademik tingkat kota dan provinsi.',
         'Lokasi strategis di Jl. Dato Iba, Samarinda Seberang memudahkan akses dari berbagai wilayah Kota Samarinda. Banyak keluarga memilih sekolah ini karena kombinasi program tahfidz Al-Qur\'an, metode pembelajaran edutainment, dan biaya pendidikan yang kompetitif dibanding SD swasta lain di Samarinda.',
       ],
     },
@@ -99,7 +99,7 @@ export const spmbArticle: SeoArticle = {
       heading: 'Gelombang 1',
       level: 3,
       paragraphs: [
-        'Gelombang 1: 10 Januari – 28 Februari 2025. Pendaftaran dibuka, verifikasi dokumen, tes masuk dan wawancara, pengumuman hasil 5 April 2025. Kuota terbatas — orang tua disarankan mendaftar lebih awal.',
+        'Gelombang 1: 10 Januari – 28 Februari 2025. Pendaftaran dibuka, verifikasi dokumen, tes masuk dan wawancara, pengumuman hasil 5 April 2025. Kuota terbatas - orang tua disarankan mendaftar lebih awal.',
       ],
     },
     {

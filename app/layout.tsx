@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'SD Muhammadiyah 3 Samarinda — SD Islam terbaik di Samarinda Seberang. Sekolah kreatif Islam berakreditasi A, program tahfidz, prestasi siswa juara. SD terbaik di Samarinda untuk pendidikan berkualitas. Daftar SPMB 2025/2026.',
+    'SD Muhammadiyah 3 Samarinda - SD Islam terbaik di Samarinda Seberang. Sekolah kreatif Islam berakreditasi A, program tahfidz, prestasi siswa juara. SD terbaik di Samarinda untuk pendidikan berkualitas. Daftar SPMB 2025/2026.',
 
   keywords: [...SEO_KEYWORDS],
 
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${SCHOOL.name} - Sekolah Kreatif`,
     description:
-      'SD Islam terbaik di Samarinda — pendaftaran SPMB, tahfidz, akreditasi A.',
+      'SD Islam terbaik di Samarinda - pendaftaran SPMB, tahfidz, akreditasi A.',
     images: ['/SD3_logo1.png'],
   },
 

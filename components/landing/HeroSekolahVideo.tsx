@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import { useMediaQuery } from "@/lib/use-media-query"
+import { useIsClient } from "@/lib/use-is-client"
 
 interface HeroSekolahVideoProps {
   /** 1080p, untuk layar >=1024px */
@@ -20,18 +22,13 @@ const HD_QUERY = "(min-width: 1024px)"
  * lebar layar: 1080p di desktop, 720p di ponsel (7,5MB -> 1,8MB).
  */
 export function HeroSekolahVideo({ srcHd, srcSd, poster, alt }: HeroSekolahVideoProps) {
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const isClient = useIsClient()
+  const prefersReduced = useMediaQuery("(prefers-reduced-motion: reduce)")
+  const reduceMotion = isClient && prefersReduced
+  const isHd = useMediaQuery(HD_QUERY)
+  const activeSrc = isClient ? (isHd ? srcHd : srcSd) : null
   const [canPlay, setCanPlay] = useState(false)
   const [loadVideo, setLoadVideo] = useState(false)
-  const [activeSrc, setActiveSrc] = useState<string | null>(null)
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const sync = () => setReduceMotion(media.matches)
-    sync()
-    media.addEventListener("change", sync)
-    return () => media.removeEventListener("change", sync)
-  }, [])
 
   useEffect(() => {
     if (reduceMotion) return
@@ -39,8 +36,6 @@ export function HeroSekolahVideo({ srcHd, srcSd, poster, alt }: HeroSekolahVideo
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
     if (conn?.saveData) return
     if (conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g") return
-
-    setActiveSrc(window.matchMedia(HD_QUERY).matches ? srcHd : srcSd)
 
     const start = () => setLoadVideo(true)
     const w = window as unknown as {
@@ -53,7 +48,7 @@ export function HeroSekolahVideo({ srcHd, srcSd, poster, alt }: HeroSekolahVideo
     }
     const t = window.setTimeout(start, 1500)
     return () => window.clearTimeout(t)
-  }, [reduceMotion, srcHd, srcSd])
+  }, [reduceMotion])
 
   return (
     <>

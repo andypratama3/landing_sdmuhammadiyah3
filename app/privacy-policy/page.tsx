@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
             <CardContent className="p-8">
               <h3 className="mb-4 text-xl font-semibold">1. PENGANTAR</h3>
               <p className="mb-4 text-muted-foreground">
-                Kebijakan Privasi ini menjelaskan bagaimana SD Muhammadiyah 3 Samarinda ("Kami", "Sekolah", atau "SD Muhammadiyah 3")
+                Kebijakan Privasi ini menjelaskan bagaimana SD Muhammadiyah 3 Samarinda (&quot;Kami&quot;, &quot;Sekolah&quot;, atau &quot;SD Muhammadiyah 3&quot;)
                 mengumpulkan, menggunakan, melindungi, dan mengelola informasi pribadi Anda melalui aplikasi dan layanan
                 digital kami.
               </p>
@@ -394,7 +394,7 @@ export default function PrivacyPolicyPage() {
 
                 <div className="pt-4 mt-4 border-t">
                   <p className="text-sm text-muted-foreground">
-                    <strong>Waktu Respons:</strong> Kami berkomitmen untuk merespons semua pertanyaan atau 
+                    <strong>Waktu Respons:</strong> Kami berupaya merespons semua pertanyaan atau 
                     permintaan terkait privasi dalam waktu maksimal 14 hari kerja.
                   </p>
                 </div>

@@ -12,7 +12,7 @@ export interface ApiResponse<T> {
     prev: string | null;
     next: string | null;
   };
-  errors?: any;
+  errors?: unknown;
   _fromCache?: boolean;
   _stale?: boolean;
 }

@@ -18,7 +18,7 @@ const REASONS: Reason[] = [
   {
     id: 0,
     title: "BELAJAR DENGAN TUJUAN",
-    desc: "Setiap kegiatan dirancang membangun kemampuan berpikir, literasi awal, dan adab — tanpa membuat anak bosan.",
+    desc: "Setiap kegiatan dirancang membangun kemampuan berpikir, literasi awal, dan adab - tanpa membuat anak bosan.",
     fill: "var(--tpl-mint)",
   },
   {

@@ -31,7 +31,7 @@ class TokenRetryCache {
 
   static markBackendUp(): void {
     this.isBackendDown = false
-    console.log('✅ Backend is up')
+    // Tidak log saat sukses: request ini dipanggil tiap sesi, akan jadi noise
   }
 
   static getTimeUntilNextRetry(): number {
@@ -90,15 +90,12 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Convert hex to buffer
-    let secretKey: Buffer
-    try {
-      secretKey = Buffer.from(secretHex, 'hex')
-    } catch (error) {
-      console.error('❌ Failed to parse API_SECRET_KEY as hex:', error)
+    // Buffer.from(hex) diam-diam memotong input tidak valid → validasi format dulu
+    if (!/^(?:[0-9a-fA-F]{2})+$/.test(secretHex)) {
+      console.error('❌ API_SECRET_KEY bukan string hex genap yang valid')
       return NextResponse.json(
-        { 
-          success: false, 
+        {
+          success: false,
           message: 'Invalid API_SECRET_KEY format (must be hex)',
           error: 'INVALID_SECRET_FORMAT',
         },
@@ -106,23 +103,11 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Create HMAC signature
-    let signature: string
-    try {
-      signature = crypto
-        .createHmac('sha256', secretKey)
-        .update(stringToSign)
-        .digest('hex')
-    } catch (error) {
-      console.error('❌ Failed to create signature:', error)
-      return NextResponse.json(
-        { 
-          success: false, 
-          message: 'Failed to create signature',
-        },
-        { status: 500 }
-      )
-    }
+    const secretKey = Buffer.from(secretHex, 'hex')
+    const signature = crypto
+      .createHmac('sha256', secretKey)
+      .update(stringToSign)
+      .digest('hex')
 
     // ============================================
     // 2️⃣ CALL BACKEND API
@@ -140,7 +125,7 @@ export async function POST(req: NextRequest) {
     }
 
     let backendResponse: Response
-    let isNetworkError = false
+    const isNetworkError = false
 
     try {
       backendResponse = await fetch(
@@ -176,16 +161,18 @@ export async function POST(req: NextRequest) {
     // 3️⃣ HANDLE RESPONSE
     // ============================================
     if (!backendResponse.ok) {
-      // Backend is responding but with error
       console.error(`❌ Backend error: ${backendResponse.status}`)
-      
-      const debugText = await backendResponse.text().catch(() => 'No response body')
+      // 5xx = backend bermasalah → aktifkan cooldown agar tidak di-hammer
+      if (backendResponse.status >= 500) {
+        TokenRetryCache.markBackendDown()
+      }
 
+      // Detail backend tidak dikirim ke klien (bisa membocorkan info internal)
       return NextResponse.json(
-        { 
-          success: false, 
-          message: `Authentication failed: ${backendResponse.status} ${backendResponse.statusText}. Detail: ${debugText}`,
-          error: 'BACKEND_ERROR'
+        {
+          success: false,
+          message: `Authentication failed: ${backendResponse.status}`,
+          error: 'BACKEND_ERROR',
         },
         { status: 503 }
       )
@@ -208,9 +195,9 @@ export async function POST(req: NextRequest) {
     // ============================================
     // 5️⃣ CREATE RESPONSE WITH COOKIES
     // ============================================
-    const tokenData = backendData?.data || backendData
-    const accessToken = tokenData?.access_token || backendData?.access_token
-    const refreshToken = tokenData?.refresh_token || backendData?.refresh_token
+    const tokenData = (backendData?.data ?? backendData) as Record<string, unknown>
+    const accessToken = tokenData?.access_token ?? backendData?.access_token
+    const refreshToken = tokenData?.refresh_token ?? backendData?.refresh_token
     const expiresIn = Number(tokenData?.expires_in) || 3600
 
     // Cookie domain harus meng-cover BUKAN hanya landing host, tapi juga
@@ -271,14 +258,16 @@ export async function POST(req: NextRequest) {
     // Mark backend as down
     TokenRetryCache.markBackendDown()
 
+    // retryAfter dalam DETIK (konsisten dengan header Retry-After & jalur 429)
+    const retryAfterSec = 5 * 60
     return NextResponse.json(
-      { 
-        success: false, 
+      {
+        success: false,
         message: 'Internal server error',
         error: errorCode,
-        retryAfter: 5 * 60 * 1000,
+        retryAfter: retryAfterSec,
       },
-      { status: 503 }
+      { status: 503, headers: { 'Retry-After': retryAfterSec.toString() } }
     )
   }
 }
